@@ -1,0 +1,189 @@
+import ExtremalKerr.KerrAngularModeProfiles
+import ExtremalKerr.KerrModeForcing
+import ExtremalKerr.KerrModeEquation
+import ExtremalKerr.AngularWeakDomain
+import ExtremalKerr.KerrContourGreenCenter
+
+/-! The stationary equation in the complete angular coefficient space. -/
+
+namespace ExtremalKerr.Chart
+noncomputable section
+open Complex Set MeasureTheory Filter
+open scoped Topology
+open AngularSpectral Radial.Entire
+attribute [local instance] positivePeriod
+
+private def radialPart (M s : ℝ) (m : ℤ) (U V : Energy.Profile) (r θ : ℝ) : ℂ :=
+  let ζ : ℂ := (s:ℂ)*I
+  (delta M r:ℂ)*profileMode m U.rr V.rr r θ +
+    (2*((r:ℂ)-M)+4*(M:ℂ)*r*(-I*ζ)+2*M*I*m)*profileMode m U.v V.v r θ +
+    ((timeCoeff M r θ:ℂ)*ζ^2-2*I*M*ζ)*profileMode m U.u V.u r θ
+
+private theorem radialPart_continuous (M s : ℝ) (m : ℤ) (U V : Energy.Profile) :
+    Continuous (fun p : ℝ × ℝ => radialPart M s m U V p.1 p.2) := by
+  have h₁ := profileMode_continuous m U.rr V.rr
+  have h₂ := profileMode_continuous m U.v V.v
+  have h₃ := profileMode_continuous m U.u V.u
+  unfold radialPart delta timeCoeff rho2
+  fun_prop
+
+def logarithmicModeValue (M s : ℝ) (m : ℤ) (U V : Energy.Profile) (y θ : ℝ) : ℂ :=
+  kerrRadialFactor M (m:ℝ) ((s:ℂ)*I) y * profileMode m U.u V.u (M+Real.exp y) θ
+
+theorem logarithmicModeValue_continuous (M s : ℝ) (m : ℤ) (U V : Energy.Profile) :
+    Continuous (fun p : ℝ × ℝ => logarithmicModeValue M s m U V p.1 p.2) := by
+  have hT : Continuous (kerrRadialFactor M (m:ℝ) ((s:ℂ)*I)) :=
+    continuous_iff_continuousAt.mpr fun y => (kerrRadialFactor_deriv M _ _ y).continuousAt
+  have hMap : Continuous (fun p : ℝ × ℝ => (M+Real.exp p.1,p.2)) := by fun_prop
+  have hF := (profileMode_continuous m U.u V.u).comp hMap
+  exact (hT.comp continuous_fst).mul hF
+
+def logarithmicModeCoefficients (M s : ℝ) (m : ℤ) (U V : Energy.Profile) (y : ℝ) :
+    AngularCoefficients :=
+  polarCoefficients m (polarCurve (logarithmicModeValue_continuous M s m U V) y)
+
+set_option maxHeartbeats 1800000 in
+/-- The regular-chart stationary solution gives a strong inhomogeneous
+radial equation with the full Kerr angular operator. -/
+theorem PairAt.strongMode {M b s : ℝ} {u : Function4} {U V : Energy.Profile}
+    {J : Fin 7 → Field} {Z : ℝ → ℝ → RingField} {χ : ℝ → ℂ} {F : Field}
+    (h : PairAt M 0 u U V) (hs : StationaryState M s J u Z)
+    (hJ : SourceComponents M χ F J) (hc : Switch χ b) (m : ℤ) :
+    let ζ : ℂ := (s:ℂ)*I
+    let R := logarithmicModeCoefficients M s m U V
+    let L := logarithmicSourceCoefficients M b s (hJ.continuous 0) m
+    ∃ (V₁ : ℝ → AngularCoefficients) (hDom : ∀ y, SphericalDomain m (R y)),
+      (∀ y, HasDerivAt R (V₁ y) y) ∧
+      ∀ y, HasDerivAt V₁ (L y - kerrModeAxisQ M (m:ℝ) (ζ,0) y • R y +
+        (sphericalOperator m (R y) (hDom y) + kerrModePotential M m ζ (R y))) y := by
+  let ζ : ℂ := (s:ℂ)*I
+  let T := kerrRadialFactor M (m:ℝ) ζ
+  let B := kerrRadialDrift M (m:ℝ) ζ
+  let x := Real.exp
+  let r := fun y => M+x y
+  let q := kerrModeAxisQ M (m:ℝ) (ζ,0)
+  let c := (M:ℂ)^2*ζ^2
+  let R := logarithmicModeValue M s m U V
+  let L := logarithmicModeSource M b s J m
+  let P := fun y θ => T y*radialPart M s m U V (r y) θ
+  let V₁ := fun y θ => T y*((x y:ℂ)*profileMode m U.v V.v (r y) θ +
+    B y*profileMode m U.u V.u (r y) θ)
+  let D := fun y θ => P y θ - (q y+c*(Real.cos θ:ℂ)^2)*R y θ
+  let A := fun y θ => P y θ - L y θ
+  have hr (y : ℝ) : M < r y := lt_add_of_pos_right _ (Real.exp_pos _)
+  have rCont : Continuous r := continuous_const.add Real.continuous_exp
+  have xCont : Continuous x := Real.continuous_exp
+  have TCont : Continuous T :=
+    continuous_iff_continuousAt.mpr fun y => (kerrRadialFactor_deriv M (m:ℝ) ζ y).continuousAt
+  have BCont : Continuous B :=
+    continuous_iff_continuousAt.mpr fun y => (kerrRadialDrift_deriv M (m:ℝ) ζ y).continuousAt
+  have QCont : Continuous q := by
+    unfold q kerrModeAxisQ kerrSeparatedQ separatedQ endpointPosition radialSeparation
+    simp_rw [div_eq_mul_inv,← exp_neg]
+    fun_prop
+  have hR := logarithmicModeValue_continuous M s m U V
+  have hL := logarithmicModeSource_continuous M b s (hJ.continuous 0) m
+  have hP : Continuous (fun p : ℝ × ℝ => P p.1 p.2) :=
+    (TCont.comp continuous_fst).mul ((radialPart_continuous M s m U V).comp
+      ((rCont.comp continuous_fst).prodMk continuous_snd))
+  have hU₀ := (profileMode_continuous m U.u V.u).comp
+    ((rCont.comp continuous_fst).prodMk continuous_snd)
+  have hV₀ := (profileMode_continuous m U.v V.v).comp
+    ((rCont.comp continuous_fst).prodMk continuous_snd)
+  have hV : Continuous (fun p : ℝ × ℝ => V₁ p.1 p.2) := by
+    exact (TCont.comp continuous_fst).mul
+      (((continuous_ofReal.comp (xCont.comp continuous_fst)).mul hV₀).add
+        ((BCont.comp continuous_fst).mul hU₀))
+  have hD : Continuous (fun p : ℝ × ℝ => D p.1 p.2) :=
+    hP.sub (((QCont.comp continuous_fst).add
+      (continuous_const.mul (((continuous_ofReal.comp Real.continuous_cos).comp continuous_snd).pow 2))).mul hR)
+  have hA : Continuous (fun p : ℝ × ℝ => A p.1 p.2) := hP.sub hL
+  have hPeriod (x₁ : ℝ) (hx : M < x₁) (θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) :
+      Function.Periodic (fun a => u 0 x₁ θ a) (2*Real.pi) := by
+    intro a
+    change u 0 x₁ θ (a+2*Real.pi) = u 0 x₁ θ a
+    rw [← hs.represents x₁ hx θ (Ioo_subset_Icc_self hθ) (a+2*Real.pi),
+      ← hs.represents x₁ hx θ (Ioo_subset_Icc_self hθ) a]
+    simp
+  have hRadial (y θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) :
+      HasDerivAt (R · θ) (V₁ y θ) y ∧ HasDerivAt (V₁ · θ) (D y θ) y := by
+    obtain ⟨hf,hg,_,_,_,_,_⟩ := h.modeJet hPeriod m (hr y) hθ
+    have he : (delta M (r y):ℂ)*profileMode m U.rr V.rr (r y) θ +
+        (2*(Real.exp y:ℂ)+4*(M:ℂ)*(M+Real.exp y)*(-I*ζ)+2*M*I*(m:ℝ)) *
+          profileMode m U.v V.v (r y) θ +
+        ((timeCoeff M (r y) θ:ℂ)*ζ^2-2*I*M*ζ)*profileMode m U.u V.u (r y) θ + 0 =
+          radialPart M s m U V (r y) θ := by
+      simp [radialPart,r,x,ζ,Complex.ofReal_intCast]
+    obtain ⟨hF,hG⟩ := kerrRadialConjugation_of_regular (M := M) (m := (m:ℝ)) (ζ := ζ)
+      (y := y) (θ := θ) (a := 0) hf hg he
+    refine ⟨hF,?_⟩
+    simpa only [D,P,q,c,R,logarithmicModeValue,T,r,x,ζ,mul_zero,sub_zero] using hG
+  have hAngular (y θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) :
+      A y θ = -T y*profileMode m U.dd V.dd (r y) θ -
+        (Real.cos θ/Real.sin θ : ℝ)*(T y*profileMode m U.q V.q (r y) θ) +
+        (m:ℂ)^2/(Real.sin θ:ℂ)^2*R y θ := by
+    have hMode := h.stationaryMode hs m (hr y) hθ
+    have hSrc : chartMode m (rhs s J (r y) θ) = stationaryModeSource b s J m (r y) θ := by
+      unfold stationaryModeSource
+      exact congrArg (chartMode m) (funext (hJ.rhs_eq_compact hc s (hr y) hθ))
+    rw [hSrc] at hMode
+    change radialPart M s m U V (r y) θ +
+      (profileMode m U.dd V.dd (r y) θ +
+        (Real.cos θ/Real.sin θ : ℝ)*profileMode m U.q V.q (r y) θ -
+        (m:ℂ)^2/(Real.sin θ:ℂ)^2*profileMode m U.u V.u (r y) θ) = _ at hMode
+    dsimp only [A,P,L,logarithmicModeSource,R,logarithmicModeValue,T,r,x,ζ]
+    linear_combination T y * hMode
+  let Uc := fun y => polarCoefficients m (polarCurve hR y)
+  let Ac := fun y => polarCoefficients m (polarCurve hA y)
+  let Vc := fun y => polarCoefficients m (polarCurve hV y)
+  let Dc := fun y => polarCoefficients m (polarCurve hD y)
+  have hUc (y : ℝ) : HasDerivAt Uc (Vc y) y :=
+    polarCoefficients_hasDerivAt m hR hV univ_mem (fun t _ θ hθ => (hRadial t θ hθ).1)
+  have hVc (y : ℝ) : HasDerivAt Vc (Dc y) y :=
+    polarCoefficients_hasDerivAt m hV hD univ_mem (fun t _ θ hθ => (hRadial t θ hθ).2)
+  have hOp (y : ℝ) : ∃ hDom : SphericalDomain m (Uc y),
+      sphericalOperator m (Uc y) hDom = Ac y := by
+    let f := R y
+    let df := fun θ => T y*profileMode m U.q V.q (r y) θ
+    let ddf := fun θ => T y*profileMode m U.dd V.dd (r y) θ
+    have hf : Continuous f := hR.comp (continuous_const.prodMk continuous_id)
+    have hdf : Continuous df := continuous_const.mul
+      ((profileMode_continuous m U.q V.q).comp (continuous_const.prodMk continuous_id))
+    have hfd (θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) : HasDerivAt f (df θ) θ :=
+      ((h.modeJet hPeriod m (hr y) hθ).2.2.1).const_mul (T y)
+    have hdd (θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) : HasDerivAt df (ddf θ) θ :=
+      ((h.modeJet hPeriod m (hr y) hθ).2.2.2.1).const_mul (T y)
+    have hKA : (polarFourier m).symm (Ac y) =ᵐ[polarArea]
+        fun θ => -ddf θ - ((Real.cos θ/Real.sin θ:ℝ):ℂ)*df θ +
+          (m:ℂ)^2/(Real.sin θ:ℂ)^2*f θ := by
+      apply (polarCoefficients_polarCurve_ae m hA y).trans
+      filter_upwards [polarArea_ae_polarInterval] with θ hθ
+      have he := hAngular y θ hθ
+      rw [he]
+      dsimp only [df,ddf,f]
+      ring
+    obtain ⟨hDom,hEq⟩ := polarFourier_domain_of_angularExpression m
+      (polarCoefficients_polarCurve_ae m hR y) hKA hf.continuousOn hdf.continuousOn hfd hdd
+    simpa only [LinearIsometryEquiv.apply_symm_apply,Uc,Ac] using
+      (show ∃ hDom : SphericalDomain m (polarFourier m ((polarFourier m).symm (Uc y))),
+        sphericalOperator m (polarFourier m ((polarFourier m).symm (Uc y))) hDom =
+          polarFourier m ((polarFourier m).symm (Ac y)) from ⟨hDom,hEq⟩)
+  choose hDom hAction using hOp
+  refine ⟨Vc,hDom,hUc,?_⟩
+  intro y
+  apply (hVc y).congr_deriv
+  have he : polarCurve hD y = polarCurve hL y - q y • polarCurve hR y +
+      (polarCurve hA y + (-c) • (cosineSquaredPolar*polarCurve hR y)) := by
+    ext θ
+    simp only [polarCurve_apply,ContinuousMap.add_apply,ContinuousMap.sub_apply,
+      ContinuousMap.smul_apply,ContinuousMap.mul_apply,smul_eq_mul,
+      cosineSquaredPolar,ContinuousMap.coe_mk,D,A]
+    ring
+  change polarCoefficients m (polarCurve hD y) =
+    polarCoefficients m (polarCurve hL y) - q y • Uc y +
+      (sphericalOperator m (Uc y) (hDom y)+kerrModePotential M m ζ (Uc y))
+  rw [he,map_add,map_add,map_sub,map_smul,map_smul,polarCoefficients_cosineSquared,hAction]
+  simp only [Uc,Ac,c,kerrModePotential,kerrAngularPerturbation,smul_apply,neg_mul]
+
+end
+end ExtremalKerr.Chart
