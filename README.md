@@ -1,29 +1,47 @@
 # Linear Stability and Horizon Instability of Extremal Kerr Black Holes
 
-Manuscript of Linear Stability and Horizon Instability of Extremal Kerr Black Holes. This archive contains the manuscript PDF, its LaTeX source, the BibTeX bibliography, and two Lean 4 formalizations with their accompanying verification papers and LaTeX sources.
+*Scalar Fields and Linearized Vacuum Gravity*
 
 **Shaohui Yao**  
 College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China
 
-## Manuscript
+**[Read the main manuscript](extremal-kerr-linear-1-11.pdf)** · Version 2 · December 31, 2026
 
-[Read the manuscript](extremal-kerr-linear-1-11.pdf) · [LaTeX source](extremal-kerr-linear-1-11.tex) · [BibTeX bibliography](extremal-kerr-linear-1-11.bib)
+The main manuscript studies massless scalar fields and linearized vacuum gravity on extremal Kerr. The companion paper gives a self-contained treatment of the first two scalar field theorems. The Lean 4 project constructs the solution from smooth Cauchy data of compact radial support and proves both theorems on the closed future exterior, including the event horizon.
 
-## Formal verification
+## Documents
 
-| Result | Verification paper | LaTeX source | Lean 4 project |
+| Document | PDF | Source | Bibliography |
 | --- | --- | --- | --- |
-| Uniform boundedness of massless scalar fields | [PDF](formal-verification-extremal-kerr-scalar-uniform-boundedness.pdf) | [TeX](formal-verification-extremal-kerr-scalar-uniform-boundedness.tex) | [Source and build instructions](extremal-kerr-scalar-uniform-boundedness/README.md) |
-| Absolute summability of azimuthal modes | [PDF](formal-verification-extremal-kerr-scalar-azimuthal-summation.pdf) | [TeX](formal-verification-extremal-kerr-scalar-azimuthal-summation.tex) | [Source and build instructions](extremal-kerr-scalar-azimuthal-summation/README.md) |
+| Linear Stability and Horizon Instability of Extremal Kerr Black Holes | [Manuscript](extremal-kerr-linear-1-11.pdf) | [TeX](extremal-kerr-linear-1-11.tex) | [BibTeX](extremal-kerr-linear-1-11.bib) |
+| Uniform Boundedness and Absolute Summability of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr | [Companion paper](extremal-kerr-scalar-boundedness.pdf) | [TeX](extremal-kerr-scalar-boundedness.tex) | [BibTeX](extremal-kerr-scalar-boundedness.bib) |
+| A Lean 4 Proof from Smooth Cauchy Data | [Proof note](extremal-kerr-scalar-boundedness-lean.pdf) | [TeX](extremal-kerr-scalar-boundedness-lean.tex) | Included in the TeX source |
+| Lean Checklist | [Verification checklist](extremal-kerr-scalar-boundedness-lean-checklist.pdf) | [Lean project](extremal-kerr-scalar-boundedness/) | |
 
-Both Lean projects take a smooth solution with localized initial data as given. Each project describes its hypotheses, theorem statements and verification steps in its own README.
+## Theorems 1 and 2
+
+The checklist uses the equation numbers of the proof note. The same estimates appear on pages 7–8 of the main manuscript, page 2 of the companion paper and page 1 of the proof note.
+
+| Quantity or result | Main manuscript | Companion paper | Proof note |
+| --- | --- | --- | --- |
+| Sobolev norm of the data | (5) | (1) | (1) |
+| Azimuthal projection | (7) | (2) | (2) |
+| Theorem 1. Uniform boundedness | (9)–(10) | (4)–(5) | (3) |
+| Theorem 2. Absolute summability of azimuthal modes | (11) | (6) | (4) |
+
+Both declarations are in [KerrGeometricScalarBound.lean](extremal-kerr-scalar-boundedness/ExtremalKerr/KerrGeometricScalarBound.lean).
+
+- Theorem 1 — `ExtremalKerr.LocalizedScalarData.uniform_boundedness`
+- Theorem 2 — `ExtremalKerr.LocalizedScalarData.absolute_azimuthal_bounds`
+
+The [project README](extremal-kerr-scalar-boundedness/README.md) describes the hypotheses, build and [axiom audit](extremal-kerr-scalar-boundedness/Audit.lean). Page 7 of the checklist gives the source checksum and commands for reproducing the audit. Run them from the Lean project directory with the original line endings.
 
 ## Building the documents
 
-Run XeLaTeX, BibTeX and then XeLaTeX twice on `extremal-kerr-linear-1-11`. Keep the bibliography in the same directory as the manuscript source. Each verification paper has an embedded bibliography and can be built with two passes of XeLaTeX.
+For the main manuscript and the companion paper, keep each bibliography with the matching TeX source. Run XeLaTeX, BibTeX and two more passes of XeLaTeX on each document. For the proof note, run XeLaTeX twice. The checklist is supplied as a PDF.
 
-## Licenses
+## Version history and licenses
 
-The manuscript, the two verification papers and their LaTeX and bibliography files are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [first version](https://doi.org/10.5281/zenodo.25398891) included two separate Lean projects. Version 2 combines the two results in one project and includes the existence and uniqueness argument for the scalar field.
 
-The Lean projects are distributed under the MIT License. See the licenses for [uniform boundedness](extremal-kerr-scalar-uniform-boundedness/LICENSE) and [azimuthal summability](extremal-kerr-scalar-azimuthal-summation/LICENSE).
+The documents, their LaTeX sources and bibliographies are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean project is distributed under the [MIT License](extremal-kerr-scalar-boundedness/LICENSE).

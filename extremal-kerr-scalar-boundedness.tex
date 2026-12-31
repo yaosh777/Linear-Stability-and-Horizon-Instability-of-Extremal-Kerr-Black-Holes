@@ -1,0 +1,1786 @@
+% !TeX program = xelatex
+% !BIB program = bibtex
+% Build with XeLaTeX, BibTeX, XeLaTeX, XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,footskip=13mm]{geometry}
+\usepackage{needspace,xurl}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdfauthor={Shaohui Yao},
+  pdftitle={Uniform Boundedness and Absolute Summability of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr},
+  pdfsubject={The exterior Cauchy problem for the massless Klein--Gordon equation},
+  pdfkeywords={extremal Kerr, scalar fields, uniform boundedness, azimuthal modes, superradiance}}
+\pagestyle{plain}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.03}
+\raggedbottom
+\urlstyle{same}
+\newtheoremstyle{mainresult}{9pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{mainresult}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\emph{#1.}\enspace\ignorespaces}
+\newcommand{\az}{\widetilde\varphi}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Nc}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Ang}{\mathcal A}
+\newcommand{\Res}{\mathscr R}
+\newcommand{\der}{\mathrm d}
+\newcommand{\bibidentifier}[1]{\mbox{\normalfont #1}}
+\AddToHook{env/thebibliography/begin}{\linespread{1.04}\small\urlstyle{same}\let\path\bibidentifier}
+\AddToHook{cmd/thebibliography/after}{\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
+
+\title{\vspace{-2.4em}\bfseries\Large
+Uniform Boundedness and Absolute Summability\\[2pt]
+of Azimuthal Modes for Massless Scalar Fields\\[2pt]
+on Extremal Kerr}
+\author{Shaohui Yao\\[3pt]
+\normalsize College of Physics, Nanjing University of Aeronautics and Astronautics\\[-1pt]
+\normalsize Nanjing, China\\[2pt]
+\small\href{mailto:yaosh77@qq.com}{\texttt{yaosh77@qq.com}}}
+\date{\normalsize December 30, 2026}
+
+\begin{document}
+\pdfbookmark[0]{Uniform Boundedness and Absolute Summability of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr}{paper}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+For smooth Cauchy data of compact radial support we construct the unique smooth future solution of the massless Klein--Gordon equation on the closed exterior of an extremal Kerr black hole. The data may be nonzero at the event horizon and have arbitrary angular dependence.
+If $P_m$ is the azimuthal Fourier projection, the sum over all integers $m$ of the spacetime suprema of $r|P_m\phi|$ is bounded by a constant times the $H^3\times H^2$ norm of the data. In particular, the Fourier series for $r\phi$ converges absolutely and uniformly up to the horizon and out to arbitrarily large radii.
+We identify the Laplace transform of the time-cutoff solution on a high horizontal line, then pass to real frequencies against spatial test functions. Weighted radial Green estimates and a dyadic decomposition of the angular spectrum give a square-summable weight in $m$ without assuming decay in time.
+\end{abstract}
+
+\noindent\textit{Keywords.}\enspace Extremal Kerr, massless scalar fields,
+uniform boundedness, azimuthal modes, superradiance.
+
+\section{The exterior problem and the main results}\label{sec:intro}
+
+Dafermos asked whether scalar fields from regular localized data on extremal Kerr
+remain bounded for all future times, even far from the horizon~\cite[Sec.~5.4]{dafermos-extremal}.
+For smooth data of compact radial support we prove the bounds
+stated in our earlier preprint~\cite[Thms.~1--2]{yao-linear-v1}.
+They hold up to the horizon.
+
+Let $g=g_{M,M}$ be the extremal Kerr metric~\cite{kerr1963} with $a=M>0$. In ingoing
+Kerr coordinates $(v,r,\theta,\az)$ put $\tau=v-r$, $\Omega=(\theta,\az)$ and
+\[
+ \DD=\{(\tau,r,\Omega):\tau\ge0,\ r\ge M,\ \Omega\in\sph\},\qquad
+ \Sigma_s=\DD\cap\{\tau=s\}\quad(s\ge0).
+\]
+We consider the Cauchy problem
+\[
+ \square_g\phi=0,\qquad
+ (\phi,n\phi)|_{\Sigma_0}=F=(f,h),
+\]
+where $n$ is the future unit normal. Fix $R_0\ge M$. Identify $\Sigma_0$ with $[M,\infty)\times\sph\subset\mathbb R^4$ via
+\[
+ z=(\sin\theta\cos\az,\sin\theta\sin\az,\cos\theta),\qquad \Omega\longmapsto z ,
+\]
+and let $X_{R_0}$ consist of complex pairs on this set vanishing for $r>R_0$. Each real component must locally be the restriction of a smooth function of $(r,z)$ on an open set in $\mathbb R^4$, including at the boundary.
+
+Four smooth real functions on $\mathbb R^5$ with coordinates $(\tau,r,z)$ \emph{represent} $F$ if their restrictions to $\tau=0$, $r\ge M$, $|z|=1$ give $\Re f,\Im f,\Re h,\Im h$, respectively. We require no support condition away from this slice. A smooth solution is the restriction to $\DD$ of $u+\ii w$ for two smooth real functions $u,w$ on the same ambient space. We impose the equation for $\tau>0$, $r>M$, $0<\theta<\pi$, and the two initial traces at $\tau=0$ in the same open spatial chart. Both traces agree with the data at the poles and the horizon by continuity. Uniqueness concerns the field on $\DD$.
+
+For the induced metric $q$ on $\Sigma_0$ put
+\begin{equation}\label{eq:norm}
+ \Nc_k(F)=\|f\|_{H^{k+1}(\Sigma_0,q)}+\|h\|_{H^k(\Sigma_0,q)},\qquad
+ \|u\|_{H^j}^2=\sum_{i=0}^j\int_{\Sigma_0}|\nabla_q^i u|_q^2\dd\mu_q .
+\end{equation}
+Let $\mathcal R_\alpha$ denote rotation about the symmetry axis by $\alpha$.
+Acting componentwise on the data, define
+\begin{equation}\label{eq:projection}
+ P_m\psi=\frac1{2\pi}\int_0^{2\pi}e^{-\ii m\alpha}
+              \mathcal R_\alpha^*\psi\dd\alpha,\qquad
+ F_m=P_mF,\qquad \phi_m=P_m\phi,\qquad m\in\mathbb Z .
+\end{equation}
+Write $\phi_m=e^{\ii m\az}\widehat\phi_m$, so $\widehat\phi_m$ is the Fourier coefficient at fixed $(\tau,r,\theta)$. We use the notation
+\begin{equation}\label{eq:mode-sup}
+ A_m=\sup_{\substack{\tau\ge0,\ r\ge M\\0\le\theta\le\pi}}r|\widehat\phi_m|
+     =\sup_{\DD}r|\phi_m|.
+\end{equation}
+We establish boundedness of the sets of values before using their real suprema.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Theorem 1. Uniform boundedness}{thm1}
+\begin{theorem}[\hyperlink{arg1}{Uniform boundedness on the closed exterior}]\label{prop:1}
+There is a constant $C\ge0$ such that for every $F\in X_{R_0}$ there exist representatives of $F$ and a smooth future solution $\phi$ with these data. Every smooth solution with the same two traces agrees with $\phi$ on $\DD$. Put $B=C\Nc_2(F)$. For each $m$ the function $r|\phi_m|$ is bounded on $\DD$. On this closed exterior we have
+\begin{equation}\label{eq:abs}
+ (A_m)_{m\in\mathbb Z}\in\ell^1,\quad
+ \sum_m A_m\le B,\quad
+  \phi=\sum_m\phi_m,\quad r|\phi|\le B .
+\end{equation}
+The sets of values defining the following suprema are bounded above. For every $\delta>0$,
+\begin{equation}\label{eq:claim}
+ \sup_{\DD} r|\phi|\le C\Nc_2(F),\qquad
+ \sup_{\DD\cap\{r\ge M+\delta\}}|\phi|
+        \le\frac{C}{M+\delta}\Nc_2(F).
+\end{equation}
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Theorem 2. Absolute summability of azimuthal modes}{thm2}
+\begin{theorem}[\hyperlink{arg2}{Absolute summability of azimuthal modes}]\label{prop:2}
+There are constants $C_1,C_2\ge0$ such that for every $F\in X_{R_0}$ one can choose representatives of $F$ and a smooth future solution $\phi$ with these data. For each $m\in\mathbb Z$, $r|\phi_m|$ is bounded on $\DD$. Moreover $(A_m)_m\in\ell^1(\mathbb Z)$ and
+\begin{equation}\label{eq:modal-main}
+ A_m\le C_1\Nc_2(F_m),\qquad
+ \sum_{m\in\mathbb Z}A_m\le C_2\Nc_2(F)\le C_2\Nc_4(F).
+\end{equation}
+\end{theorem}
+
+By uniqueness, the two theorems concern the same field. The constants depend only on $M,R_0$. When $R_0=M$ the data vanish by continuity. The order of operations in~\eqref{eq:modal-main} matters. The supremum is taken separately for each mode, so the estimate controls peaks approached at different spacetime points. In particular the azimuthal partial sums converge uniformly on $\DD$ after multiplication by $r$.
+
+\subsection{Extremality and the azimuthal spectrum}
+
+For $|a|<M$, Dafermos, Rodnianski and Shlapentokh-Rothman proved boundedness
+and decay~\cite{drsr-scalar}. At extremality the surface gravity vanishes and
+the redshift estimate degenerates~\cite[Sec.~7]{dr-redshift}.
+Aretakis proved boundedness and decay in axial symmetry~\cite{aretakis-kerr}
+and showed that transverse derivatives can grow on the horizon~\cite{aretakis-instability}.
+Giorgi and Wan proved integrated local energy decay in axial symmetry
+using physical-space estimates~\cite{giorgi-wan}.
+
+The future horizon generator is $K=\partial_v+\Omega_H\partial_{\az}$
+with $\Omega_H=1/(2M)$. On a mode of frequency $\omega$ and azimuthal number
+$m$, the frequency measured by $K$ is $\omega-m\Omega_H$. The two critical
+frequencies $0$ and $m\Omega_H$ coincide only for $m=0$.
+Casals, Gralla and Zimmerman related the growth of transverse derivatives for $m\ne0$ to a branch point
+of the Green function at $m\Omega_H$~\cite{cgz-horizon}. Gajic studied azimuthal instabilities and, for
+fixed $|m|\ge2$, obtained late-time asymptotics under a global integrability
+hypothesis~\cite[Thms.~1.1--1.2]{gajic}. Smoothness gives rapid decay of the initial Fourier
+coefficients but does not control the growth of the evolution operator with $|m|$.
+
+For subextremal mode stability see~\cite{whiting,sr-quantitative}.
+On extremal Kerr, Teixeira da Costa proved mode stability for $\Im\omega>0$
+and for real $\omega\notin\{0,m\Omega_H\}$~\cite[Thm.~1.2]{teixeira}.
+For the inhomogeneous problem we need uniform control as the angular numbers
+vary. We prove scalar Wronskian estimates with explicit dependence on the
+distances to both thresholds.
+
+\subsection{Two summable bounds}\label{sec:strategy}
+
+We construct the solution by a symmetric first-order system. A separate energy identity for the scalar equation controls uniqueness, propagation and the derivatives needed on $0\le\tau\le2$. Fix a smooth cutoff $\chi$ with $\chi=0$ for $\tau\le1$ and $\chi=1$ for $\tau\ge2$. With $d_m=1+|m|$ we obtain
+\[
+ \sup_{\DD}r|(1-\chi)\phi_m|\le S_m,\qquad
+ \sup_{\DD}r|\chi\phi_m|\lesssim b_m\frac{\log^{5/2}(2+d_m)}{d_m},\qquad
+ \|S\|_{\ell^1}+\|b\|_{\ell^2}\lesssim\Nc_2(F).
+\]
+The first bound follows from a short-time trace estimate. The second uses three moments of the source created by $\chi$. Its frequency weight is integrable even when the two thresholds coincide. We take the limit to the horizon for each fixed $m$ before summing. In uniform estimates $\lesssim$ allows constants depending only on $M,R_0$ and fixed auxiliary cutoffs. We specify additional dependence in local arguments.
+
+\section{Construction of the Cauchy evolution}\label{sec:linear-geometry}
+
+\subsection{Horizon-crossing slices}
+
+Use signature $(-,+,+,+)$ and set $x=r-M$, $\Delta=x^2$,
+$\rho^2=r^2+M^2\cos^2\theta$ and $A=\rho^2+2Mr$. In ingoing coordinates
+the metric is
+\[
+\begin{aligned}
+ g={}&-\der v^2+2\der v\dd r-2M\sin^2\theta\dd r\dd\az
+       +\rho^2\der\theta^2+(r^2+M^2)\sin^2\theta\dd\az^2\\
+    &+\frac{2Mr}{\rho^2}(\der v-M\sin^2\theta\dd\az)^2 .
+\end{aligned}
+\]
+In particular,
+\[
+ \rho^2g^{vv}=M^2\sin^2\theta,\qquad
+ \rho^2g^{vr}=r^2+M^2,\qquad \rho^2g^{rr}=\Delta .
+\]
+It follows that $g^{-1}(\der\tau,\der\tau)=-A/\rho^2<0$.
+The levels of $\tau$ are spacelike, cross the future horizon smoothly
+and extend to spatial infinity. Write $T=\partial_\tau=\partial_v$,
+$R=\partial_r|_\tau$ and $\Phi=\partial_{\az}$. The tangential derivative
+$R$ equals $\partial_r|_v+T$. In these coordinates
+\begin{equation}\label{eq:normal}
+ n=\frac{AT-2MrR}{\sqrt{\rho^2 A}},\qquad
+ \der\mu_q=\sqrt{\rho^2 A}\dd r\dd\Omega,\qquad
+ \der\Omega=\sin\theta\dd\theta\dd\az .
+\end{equation}
+Indeed, $n=-\nabla\tau/\sqrt{-g^{-1}(\der\tau,\der\tau)}$, and the
+spacetime volume density is $\rho^2\sin\theta$. The divergence formula
+for $\square_g$ gives
+\begin{equation}\label{eq:regular}
+ L=\rho^2\square_g=-AT^2+4Mr\,TR+2MT+\Delta R^2+
+      2(r-M)R+2M R\Phi+\Delta_{\sph},
+\end{equation}
+where $\Delta_{\sph}$ is the nonpositive round Laplacian. In particular
+the coefficient of $T^2$ stays strictly negative at $x=0$.
+
+\subsection{An ambient system with six components}\label{sec:system}
+
+Take one real component of $f,h$. The set $[M,\infty)\times\sph$ is closed in $\mathbb R^4$. Cover it by neighborhoods with smooth representatives and add its open complement, with representative zero. A smooth partition of unity gives a global extension since all representatives entering the sum at a point of the slice have the prescribed value there. Multiplication by a compactly supported smooth function equal to one on
+\[
+ \mathcal K_0=[M,R_0]\times\sph
+\]
+preserves the restriction, since the data already vanish on the rest of the slice. Denote the compact extensions again by $f,h$. We use them as time-independent functions when necessary.
+
+Let $\sigma$ be a smooth nondecreasing transition, zero on $(-\infty,0]$, strictly positive on $(0,\infty)$ and one on $[1,\infty)$. In the coefficients only, replace $r$ by
+\[
+ \bar r=M/4+(r-M/4)\sigma(4r/M-1)\ge M/4 .
+\]
+This agrees with $r$ for $r\ge M/2$. Put $\rho^2=\bar r^2+M^2z_3^2$, $A=\rho^2+2M\bar r$ in the ambient formulas. Define
+\begin{align*}
+ D_0&=R,\qquad D_1=z_3\partial_{z_1}-z_1\partial_{z_3},\qquad
+ D_2=z_3\partial_{z_2}-z_2\partial_{z_3},\qquad D_3=z_1\partial_{z_2}-z_2\partial_{z_1},\\
+ \beta&=2M\bar r/A,\qquad V=T-\beta R,\quad
+ b=M(-z_3z_2,z_3z_1,1-z_3^2),\qquad a_0=(\rho^2)^2/A .
+\end{align*}
+Thus $0<\beta<1$, $D_3=\Phi$ on the sphere, and $\sum_{j=1}^3 b_jD_j=MD_3$. Define the positive matrix $Q$ on four-vectors $q'=(q_0,q_{\rm ang})$ by
+\[
+ (q')^\top Qq'=a_0q_0^2+|q_{\rm ang}+bq_0|^2 .
+\]
+For $U=(u,p,q')$ consider the system with $i,j$ running from $0$ to $3$,
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+ Vu&=p,\qquad Vq_i-D_i p=(D_i\beta)q_0,\\
+ AVp-\sum_{i,j}Q_{ij}D_iq_j
+ &=2M(p+\beta q_0)+\bigl(2(\bar r-M)+A\beta R\beta\bigr)q_0,\\
+ U(0)&=\bigl(f,\sqrt{\rho^2 A}\,h/A,(D_i f)_{i=0}^3\bigr).
+ \end{aligned}
+\end{equation}
+In particular, $Q_{ij}$ multiplies the derivative and is not differentiated. Pair the gradient rows with $Q$ times the gradient part of a test state. The time and frame flux forms are
+\begin{equation}\label{eq:sysforms}
+ H[U]=u^2+Ap^2+(q')^\top Qq',\qquad
+ B_i[U]=-\mathbf1_{\{i=0\}}\beta H[U]-2p(Qq')_i .
+\end{equation}
+Polarization and expansion of $D_i$ in Cartesian coordinates give a symmetric hyperbolic system in the sense of Friedrichs~\cite{friedrichs-systems}, with smooth stationary coefficients
+\begin{equation}\label{eq:sys}
+ H\,TU=\mathcal L U,\qquad
+ \mathcal L=G-\sum_{a=0}^3 B^a\partial_a,\qquad B^0=B_0,
+\end{equation}
+where $G$ is the right side of~\eqref{eq:rows} with the same multiplication by $Q$. Positivity of $Q$ makes the two systems equivalent.
+
+\subsection{Smooth evolution for truncated coefficients}\label{sec:mollified}
+
+For $L_0>0$ choose the product of the following radial and angular cutoffs,
+\[
+ \sigma_{a,b}(s)=\sigma(b(a-s))\,\sigma(b(a+s)),\qquad
+ \zeta=\sigma_{L_0+1,1}(r)\prod_{j=1}^3 \sigma_{2,2}(z_j).
+\]
+It takes values in $[0,1]$, equals one on $|r|\le L_0$, $\max|z_j|\le3/2$, and is supported in $|r|\le L_0+1$, $\max|z_j|\le2$. The angular factors are the same for all $L_0$. Make the replacement
+\[
+ (H,B^a,G)\longmapsto(\zeta H+(1-\zeta)I,\ \zeta B^a,\ \zeta G).
+\]
+The new $H$ is uniformly positive. All coefficient bounds for now may depend on $L_0$.
+
+\begin{lemma}\label{lem:truncation}
+For these coefficients and smooth compact initial values there is a smooth state on $\mathbb R\times\mathbb R^4$ solving~\eqref{eq:sys} for $\tau\ge0$. Its future spatial support lies in a fixed compact set. It is unique there among evolutions with common compact spatial support on each bounded time interval.
+\end{lemma}
+\begin{proof}
+Let $J_\varepsilon$ be convolution with a smooth even nonnegative kernel of mass one supported in the ball of radius $\varepsilon\le1$. On bounded continuous vector functions the operator
+\[
+ \mathcal L_\varepsilon=H^{-1}J_\varepsilon\mathcal L J_\varepsilon
+\]
+is bounded, since a spatial derivative of the inner convolution acts on its kernel. Take $U_\varepsilon(\tau)=\exp(\tau\mathcal L_\varepsilon)U(0)$. The generator has support in the unit neighborhood of the support of $G,B^a$. Together with the initial support this gives a common compact set. The integral equation and differentiation of the outer convolution give all spatial derivatives.
+
+For $HTY=J_\varepsilon\mathcal L J_\varepsilon Y+Z$, set $W=J_\varepsilon Y$. Evenness and integration by parts give
+\begin{equation}\label{eq:regenergy}
+ \frac{\der}{\der\tau}\int H[Y]
+ =\int W^\top\Big(G+G^\top+\sum_a\partial_a B^a\Big)W+2\int Y^\top Z
+ \le C\int H[Y]+\|Z\|_2^2 .
+\end{equation}
+All integrals here are over $\mathbb R^4$. We used $\|J_\varepsilon\|_{2\to2}\le1$. With $J_\varepsilon$ replaced by the identity the same calculation implies uniqueness for the unregularized system.
+
+For a coordinate word $I$ of length $k$ take $Y=\partial_I U_\varepsilon$. The extra terms are $J_\varepsilon[\partial_I,\mathcal L]J_\varepsilon U_\varepsilon$ and $-[\partial_I,H]TU_\varepsilon$. In the former at most $k$ spatial derivatives remain on the state. In the latter there are at most $k-1$ on $TU_\varepsilon$, and
+\[
+ \|\mathcal L_\varepsilon Y\|_{H^{k-1}}\le C_k\|Y\|_{H^k}\qquad(k\ge1)
+\]
+by the product rule and convolution contraction. Sum~\eqref{eq:regenergy} through order $k$ and apply Gronwall to bound $\|U_\varepsilon\|_{H^k}$ uniformly on $[0,T_0]$, for every $k,T_0$.
+
+For compactly supported smooth $Y$ the fundamental theorem along segments and translation invariance give $\|(J_\varepsilon-I)Y\|_{H^k}\le C_k\varepsilon\|Y\|_{H^{k+1}}$. Write
+\[
+ H\mathcal L_\varepsilon-\mathcal L
+ =(J_\varepsilon-I)\mathcal L J_\varepsilon+\mathcal L(J_\varepsilon-I).
+\]
+Thus the error in $H^k$ is at most $C_k\varepsilon\|Y\|_{H^{k+2}}$. Regard two evolutions as solutions of the same equation with errors. Their difference vanishes initially, so~\eqref{eq:regenergy} with the identity convolution gives
+\[
+ \sup_{0\le\tau\le T_0}\int H[U_\varepsilon-U_{\varepsilon'}]
+ \le C_{T_0}\big(\varepsilon^2+(\varepsilon')^2\big).
+\]
+Choose $\varepsilon=(n+1)^{-1}$. If $Y$ is a spatial derivative of the difference, $\|\partial_aY\|_2^2\le\|Y\|_2\|\partial_a^2Y\|_2$ by integration by parts. Induction with the higher bounds gives the Cauchy property for every spatial derivative in $C([0,T_0],L^2)$. Four successive integrations in the coordinate directions yield, componentwise on the common compact support $K$,
+\[
+ \|Y\|_\infty\le\|\partial_0\partial_1\partial_2\partial_3Y\|_1
+ \le |K|^{1/2}\|\partial_0\partial_1\partial_2\partial_3Y\|_2 .
+\]
+The limits of the spatial derivatives are therefore continuous and have the same compact support. The fundamental theorem along coordinate segments identifies each limit as the corresponding derivative of $U$. The time equation must still be recovered. In $L^2$ we have
+\[
+ H\big(U_\varepsilon(t)-U(0)\big)
+  =\int_0^t\mathcal L U_\varepsilon(s)\dd s
+    +\int_0^t(H\mathcal L_\varepsilon-\mathcal L)U_\varepsilon(s)\dd s .
+\]
+The second integral is $O_{T_0}(\varepsilon)$ there, and the integrand in the first converges in $L^2$ uniformly for $s\in[0,T_0]$ by the first spatial derivative bounds and convergence. The resulting identity $H(U(t)-U(0))=\int_0^t\mathcal L U(s)\dd s$ holds pointwise because both sides are continuous in space. Thus $TU=H^{-1}\mathcal L U$, with the right derivative at zero. Applying spatial derivatives under the time integral gives the same identity with the differentiated integrand for every spatial derivative. Iterating with the stationary coefficients gives all mixed derivatives and their continuity on each future slab.
+
+
+To obtain an ambient representative at time zero, solve first with $-\mathcal L$ from the given values, calling this solution $V_-$, and then solve with $\mathcal L$ from $V_-(1)$, calling the result $V_+$. Uniqueness identifies $V_+(s)=V_-(1-s)$ on $[0,1]$. Consequently $\sigma(4(\tau+1/2))V_+(\tau+1)$, extended by zero for $\tau\le-1/2$, is smooth on all of spacetime and has the required initial values and future equation.
+\end{proof}
+
+\subsection{Radial comparison and the constraint equations}\label{sec:patch}
+
+\begin{lemma}\label{lem:strip}
+Two truncations at $L_0,L_1$ with identical initial state agree for $\tau\ge0$ and $|r|+128\tau<\min(L_0,L_1)$.
+\end{lemma}
+\begin{proof}
+On the angular box $\max|z_j|\le2$, $A\ge(M/4)^2$, $0<a_0\le A$ and $|b_j|\le5M$. Put $Y=q_{\rm ang}+bq_0$. The radial cross terms in~\eqref{eq:sysforms} satisfy
+\[
+ |2pa_0q_0|\le H[U],\qquad |2pb_jY_j|\le20H[U].
+\]
+Hence $|B^0[U]|\le128H[U]$ both before and after the convex cutoff. With $l=\min(L_0,L_1)$ the coefficients agree on $|r|<l$ for all $z$. Use the weight
+\[
+ \zeta_*=\sigma(l-128\tau-r)\,\sigma(l-128\tau+r).
+\]
+It satisfies $T\zeta_*+128|R\zeta_*|\le0$. In the energy identity for the difference $Y_*$ the additional terms $(T\zeta_*)H[Y_*]+(R\zeta_*)B^0[Y_*]$ are nonpositive. The other terms are bounded by a constant times $\zeta_*H[Y_*]$. Gronwall and continuity give equality wherever $\zeta_*>0$.
+\end{proof}
+
+Let $U_n$ be the ambient solution for $L_0=n+2$. To keep a smooth extension also at time zero, define
+\[
+ s=2+r^2+(128\tau)^2,\qquad
+ U=\sum_{n\ge0}\big[\sigma(n+2-s)-\sigma(n+1-s)\big]U_n .
+\]
+The sum is locally finite, and the weights telescope to one. Each nonzero weight has $|r|+128\tau\le s<n+2$. Thus on the future side the sum locally agrees with any sufficiently large truncation. At time zero this also identifies its time derivative by the right derivative. It solves~\eqref{eq:rows} for all $r$ and $\max|z_j|<3/2$.
+
+\begin{proposition}[Existence]\label{prop:exist}
+Every $F\in X_{R_0}$ admits smooth representatives of its four real data components and a smooth solution with those traces.
+\end{proposition}
+\begin{proof}
+Put $e_i=q_i-D_i u$. Since $[R,D_i]=0$, the first two rows give
+\[
+ Ve_i=(D_i\beta)e_0,\qquad e_i(0)=0 .
+\]
+Fix $z$ and an event $(\tau,r)$. Parameterize the backward characteristic by the radius $s$,
+\[
+ t(s)=\tau-\int_r^s\frac{\dd q}{\beta(q,z)},\qquad
+ r\le s\le r_*,\qquad t(r_*)=0 .
+\]
+Since $0<\beta<1$, $t$ decreases strictly and $t(r+\tau)\le0$. Along the curve $\der/\der s=-\beta^{-1}V$. Hence
+\[
+ \frac{\der}{\der s}(\beta e_0)
+       =(R\beta)e_0-Ve_0=0.
+\]
+The initial value implies $e_0=0$, and then all three remaining errors are constant and zero. With $p=Vu$ we have $Vp=T^2u-2\beta TRu+\beta^2R^2u+\beta(R\beta)Ru$. Inserting this and $q_i=D_i u$ in the momentum equation cancels $A\beta(R\beta)Ru$ on both sides. On the physical sphere,
+\[
+ a_0+|b|^2-A\beta^2=\Delta,\qquad
+ \sum_{j=1}^3D_j^2=\Delta_{\sph},\qquad 2A\beta=4Mr
+ \quad(r\ge M).
+\]
+Together with $\sum b_jD_j=M\Phi$ this yields precisely~\eqref{eq:regular}. At time zero $n u=Ap/\sqrt{\rho^2 A}=h$ and $u=f$. Applying the construction to both real components proves the proposition.
+\end{proof}
+
+\section{Uniqueness and estimates for the Cauchy data}\label{sec:energy}
+
+\subsection{A scalar current on the closed exterior}\label{sec:current}
+
+All subsequent estimates apply to any smooth solution with the stated traces. For a real field $\psi$ put $w=T\psi$, $v=R\psi$, $q_\theta=\partial_\theta\psi$, $p=\Phi\psi$ and $b_\varphi=p/\sin\theta$. The last expression extends continuously on the closed polar parameter interval at fixed $\az$ since it differentiates the representative in direction $(-\sin\az,\cos\az,0)$. Set
+\begin{equation}\label{eq:current}
+ \begin{aligned}
+ e&=2A(w^2-vw)+2(r^2+M^2)v^2+4Mpv+2(q_\theta^2+b_\varphi^2),\\
+ j&=(8Mr-A)w^2+\Delta(4wv-v^2)+4Mpw+q_\theta^2+b_\varphi^2,\\
+ k&=2\big((r+M)w^2-2Mwv-(r-M)v^2\big).
+ \end{aligned}
+\end{equation}
+For complex fields add the quadratic quantities for the real and imaginary components. Direct differentiation for a real component, with $s=\sin\theta$, gives
+\begin{align*}
+ s(Te-Rj)&=\partial_\theta\big(2s(2w-v)q_\theta\big)
+   +\Phi\big(2(2w-v)(Msv+b_\varphi)\big)\\
+ &\qquad +s\big(k-2(2w-v)L\psi\big).
+\end{align*}
+The polar flux vanishes at both ends and the azimuthal flux is periodic. Write a bar for integration over $\sph$ with $\der\Omega$. Completing squares gives
+\[
+ e=2A(w-v/2)^2+\tfrac12(3\rho^2-2Mr)v^2
+       +2(b_\varphi+Msv)^2+2q_\theta^2 .
+\]
+Since $3\rho^2-2Mr\ge r^2$ and $|p|\le |b_\varphi|$, the inequalities $2|ab|\le a^2+b^2$, $r^2\le A\le4r^2$ give
+\begin{equation}\label{eq:speed}
+ r^2(w^2+v^2)+q_\theta^2+b_\varphi^2\le8e,\qquad
+ |j|\le128e,\qquad k\le(64/M)e .
+\end{equation}
+At $r=M$, $j\ge(2Mw+p)^2+q_\theta^2+b_\varphi^2-p^2\ge0$. These statements use only continuous traces at the horizon.
+
+\begin{proposition}[Domain of dependence and uniqueness]\label{prop:finite}
+If both initial traces vanish for $r>M$, $r>r_{\rm in}$, the field vanishes for $\tau\ge0$, $r>M$, $r>r_{\rm in}+128\tau$. In particular any two solutions with the same data coincide throughout $\DD$.
+\end{proposition}
+\begin{proof}
+The tangential derivatives of the vanishing initial value vanish, and~\eqref{eq:normal} gives $w=0$ there. Integrate $T\bar e\le R\bar j+(64/M)\bar e$ against
+\[
+ W=\sigma(r-r_{\rm in}-128\tau)\sigma(B_0-r-128\tau)
+\]
+on $[M,B_0]$. The endpoint term is $-W(\tau,M)\bar j(\tau,M)\le0$ and $W_\tau+128|W_r|\le0$. The weighted energy is initially zero, hence remains zero. Choose $B_0>r+128\tau$ to conclude that $w$ vanishes at the stated point and at all earlier times there. Integration in time and continuity at the axes give the claim. For a difference with zero data and fixed final time $t$, use $r_{\rm in}=M-128t$ and then let $r\downarrow M$.
+\end{proof}
+
+\subsection{Commutation without a loss of derivatives}\label{sec:commute}
+
+Let $Z^I$ range over ordered products of $T,R,D_1,D_2,D_3$ including the identity. Put $e_n=\sum_{|I|\le n}e[Z^I\phi]$, and define $j_n$ likewise. Then
+\begin{equation}\label{eq:residual}
+ \sum_{|I|\le n}|LZ^I\phi|^2\le C_n r^2e_n,\qquad
+ T\bar e_n\le R\bar j_n+(64/M+40+C_n)\bar e_n .
+\end{equation}
+Indeed, $[T,L]=0$ and
+\[
+ [R,L]=-(2r+2M)T^2+4MTR+2(r-M)R^2+2R,\qquad
+ [D_j,L]=-(D_j A)T^2+2MR[D_j,D_3].
+\]
+The rotation brackets are signed rotations or zero and each rotation commutes with $\sum_{j=1}^3D_j^2$. By the product rule each residual is a sum of words of length $1$ through $n+1$, multiplied by coefficients polynomial in $z$ and at most affine in $r$. Write each word as $ZZ^{I'}$ with $|I'|\le n$. Each rotation has round length at most one, so~\eqref{eq:speed} bounds $|ZZ^{I'}\phi|^2$ by a constant times $e[Z^{I'}\phi]$. This proves the first estimate, with $C_n$ independent of the field. For the second, use
+\[
+ 2|(2w-v)L\psi|\le r^2(2w-v)^2+r^{-2}|L\psi|^2\le40e+r^{-2}|L\psi|^2
+\]
+in the current identity and sum.
+
+The equation and the two vanishing traces give $\bar e_n(0,r)=0$ for $r>R_0$ by successive time differentiation. Apply the cutoff argument of Proposition~\ref{prop:finite} to~\eqref{eq:residual}. For $L_*>R_0+128t$ this gives $\bar e_n(s,L_*)=0$ for $0\le s\le t$, hence $\bar j_n(s,L_*)=0$ by~\eqref{eq:speed}. Integrating with the exponential factor gives
+\begin{equation}\label{eq:commuted}
+ \begin{aligned}
+ e^{-\gamma_n t}\int_M^{L_*}\bar e_n(t,r)\dd r+
+ \int_0^t e^{-\gamma_n s}\bar j_n(s,M)\dd s
+ &\le\int_M^{R_0}\bar e_n(0,r)\dd r,\\[-2pt]
+ \gamma_n&=64/M+40+C_n .
+ \end{aligned}
+\end{equation}
+All integrations can first be made away from the coordinate boundaries and passed to the limit by continuity of the fluxes and the differentiated densities.
+
+\begin{lemma}[Growth for the Laplace transform]\label{lem:exp}
+Write $D_\theta=\partial_\theta$, $B_\varphi=(\sin\theta)^{-1}\Phi$. For some $C_F,\gamma>0$ the following quantities are bounded by $C_F e^{\gamma\tau}$ up to the boundary in the polar parameters,
+\[
+ \phi,\quad R\phi,\quad D_\theta\phi,\quad B_\varphi\phi,\quad
+ R^2\phi,\quad RD_\theta\phi,\quad RB_\varphi\phi,\quad
+ D_\theta^2\phi,\quad\Phi B_\varphi\phi .
+\]
+\end{lemma}
+\begin{proof}
+For a smooth periodic function $a$ in these parameters one has
+\[
+ |a(\theta,\az)|\lesssim\int_{\sph}
+     \sum_{i=0}^2\sum_{j=0}^1 |D_\theta^i\Phi^j a|\dd\Omega .
+\]
+Indeed, averaging on a circle and integrating once controls each value by the integrals of the function and its axial derivative. In the polar direction first bound the value and first derivative at $\pi/2$ by integration on $[\pi/4,3\pi/4]$. To reach $\theta$, integrate the derivative of $a(s)-(s-\theta)a'(s)$ from $\pi/2$ to $\theta$. The factor $|s-\theta|$ on this segment is at most $(\pi/2)\sin s$. This supplies the polar weight.
+
+Here $D_\theta=\cos\az\,D_1+\sin\az\,D_2$ and $B_\varphi=\cos\theta(-\sin\az\,D_1+\cos\az\,D_2)+\sin\theta\,D_3$. Thus all expressions entering this inequality for the radial derivative of a listed quantity are bounded combinations of nonempty words of length at most $2+1+2+1=6$. The outer derivative is controlled by the energy of a word of length at most five. Integrate in $r$ from the zero value at $L_*=R_0+128\tau+1$. By $|a|\le1+|a|^2$,~\eqref{eq:speed} and~\eqref{eq:commuted} the result is bounded by a constant times $L_*-M+\int_M^{L_*}\bar e_n\dd r$ for $n=5$. This is at most exponential. This preliminary bound can depend on higher derivatives of the data. It is used only to justify transforms.
+\end{proof}
+
+\subsection{Time derivatives and the induced Sobolev norm}\label{sec:jets}
+
+Use $D^I$ for spatial words in $D_0,\ldots,D_3$. Define the initial quantity
+\begin{equation}\label{eq:frame}
+ E_0=\int_{\mathcal K_0}\left(\sum_{|I|\le3}|D^I f|^2+\sum_{|I|\le2}|D^I h|^2\right)\dd r\dd\Omega .
+\end{equation}
+\begin{lemma}\label{lem:norm}
+One has $\int_M^{R_0}\bar e_2(0,r)\dd r\lesssim E_0$ and $\sqrt{E_0}\lesssim\Nc_2(F)\le\Nc_4(F)$, where the latter two norms use the position and unit-normal traces of the solution.
+\end{lemma}
+\begin{proof}
+The trace of $u+\ii w$ at $\tau=0$ is $f$ and that of $(AT-2MrR)(u+\ii w)/\sqrt{\rho^2 A}$ is $h$ on the open spatial chart. Equality there implies equality under every spatial word. Put $f_j=T^j\phi|_{\Sigma_0}$. By continuity from positive time and stationarity,
+\begin{equation}\label{eq:timejet}
+ \begin{aligned}
+ f_0&=f,\qquad f_1=A^{-1}\big(\sqrt{\rho^2 A}\,h+2MrRf\big),\\
+ Af_{j+2}&=(4MrR+2M)f_{j+1}
+      +\big(\Delta R^2+2(r-M)R+2MR\Phi+\Delta_{\sph}\big)f_j .
+ \end{aligned}
+\end{equation}
+Inductively $D^I f_j$ uses spatial derivatives of $f$ through order $|I|+j$ and of $h$ through order $|I|+j-1$, with no $h$ term for $j=0$. All coefficients and their required derivatives are bounded on $\mathcal K_0$. Since $T$ commutes with the frame,~\eqref{eq:current} for the words of length at most two uses total order at most three. This proves the first assertion.
+
+For the metric comparison use the single chart $X=rz$ on the spatial shell. For a vector $\xi$ put $a=z\cdot\xi$, $b=(\xi-az)/r$ and $\alpha=z_1b_2-z_2b_1$. Restricting the metric to $\Sigma_0$ gives
+\[
+ q(\xi,\xi)=\frac A{\rho^2}(a-M\alpha)^2+\rho^2|b|^2 .
+\]
+The map $\xi\mapsto\sqrt{A/\rho^2}(a-M\alpha)z+\sqrt{\rho^2}\,b$ is an isometry to Euclidean components. Its tangential part recovers $b$, then its normal part recovers $a$. It and its inverse are smooth on the shell. Consequently the tensor norm in~\eqref{eq:norm}, obtained by summing squares in the inverse images of the Cartesian basis, controls every Cartesian entry uniformly.
+
+The Cartesian connection coefficients and their first derivatives are bounded. Substitution in $\partial_i\partial_j u=(\nabla_q^2 u)_{ij}+\Gamma^k_{ij}\partial_k u$, followed by one more differentiation, bounds ordinary derivatives through order three by the sum of the covariant norms through that order. The same argument through order two applies to $h$. Each $D_i$ has smooth bounded coefficients and derivatives on the shell. Expanding the words and using $\sqrt{\rho^2 A}\ge M^2$ gives
+\[
+ E_0\lesssim\|f\|_{H^3(q)}^2+\|h\|_{H^2(q)}^2 .
+\]
+The integrals may be restricted to the shell by localization. The boundary has measure zero, so the trace identities above suffice and the choice of extension does not affect the norms. Retaining the lower nonnegative terms in each squared norm gives the comparison with $\Nc_4$.
+\end{proof}
+
+\section{The short-time field and the source}\label{sec:source}
+
+Set $\chi(\tau)=\sigma(\tau-1)$ and use the radii
+\[
+ R_*=R_0-M+257,\qquad L_*=M+R_*>R_0+256.
+\]
+On $0\le\tau\le2$ the field vanishes near $r=L_*$, and by~\eqref{eq:commuted} and Lemma~\ref{lem:norm} the integral of $e_2$ on $[M,L_*]\times\sph$ is bounded by $CE_0$. Write $\der\varpi=\sin\theta\dd\theta$ on $[0,\pi]$.
+
+\subsection{A trace estimate for the azimuthal coefficients}\label{sec:short}
+
+For any field $V$ let $\widehat V_m$ denote its azimuthal coefficient and define
+\begin{equation}\label{eq:shortenergy}
+ \begin{aligned}
+ D_m[V]&=|\widehat{D_\theta V}_m|^2+|\widehat{B_\varphi V}_m|^2,\\
+ a_m^2&=2\int_0^2\int_M^{L_*}\int_0^\pi
+ \big(D_m[R\phi]+D_m[\Phi\phi]+D_m[TR\phi]+D_m[T\Phi\phi]\big)
+                    \dd\varpi\dd r\dd\tau .
+ \end{aligned}
+\end{equation}
+Parseval on each circle and~\eqref{eq:speed} show $\sum_{m\in I}a_m^2\lesssim E_0$ for every finite $I\subset\mathbb Z$.
+
+\begin{lemma}\label{lem:short}
+For a nonnegative summable sequence $S_m$ one has
+\begin{equation}\label{eq:short}
+ \sup_{\DD}r|(1-\chi)\phi_m|\le S_m,\qquad
+ S_m=C\big(\mathbf1_{\{m=0\}}\sqrt{E_0}+d_m^{-1}a_m\big),\qquad
+ \sum_m S_m\lesssim\sqrt{E_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $0\le\tau\le2$, write $u=\widehat\phi_m$ and first take $k=|m|>0$. Then $u(r,0)=u(L_*,\theta)=0$. Integrate $-\partial_\theta R(k^2|u|^2)$ over $[r,L_*]\times[0,\theta]$. The absolute value of its integrand is at most
+\[
+ 2k^2\big(|D_\theta u|\,|Ru|+|u|\,|D_\theta Ru|\big)
+ \le\sin\theta\big(D_m[R\phi]+D_m[\Phi\phi]\big).
+\]
+Indeed, $k|Ru|=\sin\theta|\widehat{B_\varphi R\phi}_m|$, $k|D_\theta u|=|\widehat{D_\theta\Phi\phi}_m|$ and $k^2|u|=\sin\theta|\widehat{B_\varphi\Phi\phi}_m|$. Next, for any complex $C^1$ function on $[0,2]$,
+\[
+ |g(\tau)|^2\le2\int_0^2(|g|^2+|g'|^2)\dd s ,
+\]
+by comparing $|g|^2$ with its average and integrating its derivative. Apply this to the four angular terms to obtain $k^2|u|^2\le a_m^2$. Thus $|u|\le2a_m/d_m$.
+
+For $m=0$ let $v=Ru$ and $g=\widehat{\Delta_{\sph}R\phi}_0$. Axial periodicity gives $(\sin\theta\,v')'=\sin\theta\,g$ with prime indicating polar differentiation. Integrate from either pole, where $\sin\theta\,v'$ vanishes, and use the nearer one. Cauchy--Schwarz and $1-|\cos\theta|\le\sin^2\theta$ give $|v'|^2\le\int_0^\pi |g|^2\dd\varpi$. Compare $v(\theta)$ with $v(\alpha)$ and average over $\alpha$ with measure $\der\varpi/2$. Then radial integration gives
+\[
+ |u(r,\theta)|^2\le (L_*-M)\int_M^{L_*}\int_0^\pi
+                  (|v|^2+2\pi^2|g|^2)\dd\varpi\dd r\lesssim E_0 .
+\]
+Here $\Delta_{\sph}R\phi=\sum_{j=1}^3D_j^2R\phi$ uses three derivatives. Both bounds extend to the endpoints by continuity. Multiply by $r|1-\chi|\le L_*$ on the support and sum using $d_m^{-1}\in\ell^2$.
+\end{proof}
+
+\subsection{Three norms of the source}\label{sec:source-norms}
+
+Set $\Psi=\chi\phi$ on the future exterior and zero for negative time. The product rule gives
+\begin{equation}\label{eq:source}
+ J=L\Psi=-A(\chi''\phi+2\chi'T\phi)+4Mr\chi'R\phi+2M\chi'\phi .
+\end{equation}
+Along with $J$ we use the seven components
+\[
+ (J_i)_{i=0}^6=(J,TJ,RJ,T^2J,TRJ,R^2J,\Delta_{\sph}J).
+\]
+They are smooth, with support in $1\le\tau\le2$, $M\le r\le R_0+128\tau$. In particular no vanishing at $r=M$ is assumed. On the cylinder $0\le\tau\le2$, $0\le x=r-M\le R_*$ use $\der\tau\dd x\dd\Omega/(2\pi)$ in $\|\cdot\|_2$, and $\der\tau\dd x\dd\varpi$ for a coefficient. Define
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ \mathcal J^2&=\|RJ\|_2^2+\|T^2J\|_2^2+\|(1-\Delta_{\sph})J\|_2^2,\\
+ b_m^2&=\|\widehat{RJ}_m\|_2^2+\|\widehat{T^2J}_m\|_2^2+
+                  \|\widehat{(1-\Delta_{\sph})J}_m\|_2^2 .
+ \end{aligned}
+\end{equation}
+For every finite $I\subset\mathbb Z$,
+\begin{equation}\label{eq:source-cost}
+ \sum_{m\in I}b_m^2\le\mathcal J^2\lesssim E_0 .
+\end{equation}
+The first inequality is Bessel's inequality integrated on the cylinder. For the second, expand each $J_i$ in words of order at most three using~\eqref{eq:source}. The coefficients are bounded on the cylinder. Every nonempty word is controlled in $L^2$ by~\eqref{eq:speed} and~\eqref{eq:commuted} with $n=2$. For the empty word integrate $R\phi$ from $L_*$ and use Cauchy--Schwarz, losing at most $(L_*-M)^2$ in the squared integral. Lemma~\ref{lem:norm} now gives~\eqref{eq:source-cost}. Only these three norms enter the final estimate.
+
+\section{Angular spectral projections and radial separation}\label{sec:separation}
+
+\subsection{A fixed basis in each azimuthal sector}\label{sec:polar}
+
+Fix $m\in\mathbb Z$ and put $k=|m|$. We use $\mathcal H=L^2([0,\pi],\der\varpi)$, with inner products conjugate linear in the first variable. The spherical operator in this sector is
+\[
+ {\Ang_{\rm sph}} f=-\frac{1}{\sin\theta}(\sin\theta f')'
+                 +\frac{m^2}{\sin^2\theta}f .
+\]
+The substitution $f=(\sin\theta)^k p(\cos\theta)$ is an isometry from $L^2([-1,1],(1-s^2)^k\dd s)$ onto $\mathcal H$. It carries the polynomial operator
+\[
+ \mathscr D_k p=-(1-s^2)p''+2(k+1)sp'+k(k+1)p
+\]
+to ${\Ang_{\rm sph}}$. On $s^n$ the diagonal entry is $\ell_n=(k+n)(k+n+1)$ and the remaining term is $-n(n-1)s^{n-2}$. The entries are strictly increasing, so successive correction of lower coefficients gives a monic eigenpolynomial of each degree. Weighted integration by parts, with boundary factor $(1-s^2)^{k+1}$, proves orthogonality. They span the polynomials by triangularity and hence a dense subspace by continuous approximation. Write $p_n$ for the normalized polynomials and $Y_n=(\sin\theta)^k p_n(\cos\theta)$.
+
+Let $\mathcal P_m f=(\langle Y_n,f\rangle)_n$ denote the resulting unitary map to $\mathfrak h=\ell^2(\mathbb N_0)$. We use ${\Ang_{\rm sph}}$ also for the diagonal operator in $\mathfrak h$, with domain $\mathfrak D=\{u:(\ell_n u_n)\in\mathfrak h\}$. If $f,f'$ are continuous up to the poles and ${\Ang_{\rm sph}} f=g\in\mathcal H$ on the open interval, integrate the derivative of $\sin\theta(\overline Y_n f'-\overline Y_n' f)$ between the poles. The endpoint values vanish. Hence $\ell_n(\mathcal P_m f)_n=(\mathcal P_m g)_n$, which proves domain membership and the operator identity together. This argument avoids integrating the singular terms separately.
+
+Multiplication by $\cos^2\theta$ becomes a positive self-adjoint operator $C_m$ of norm at most one. Its matrix entries vanish for $|i-j|>2$ by the degree of $s^2p_j$ and symmetry. For $\zeta\in\mathbb C$ put
+\begin{equation}\label{eq:angular}
+ V_\zeta=-M^2\zeta^2 C_m,\qquad
+ \Ang(\zeta)={\Ang_{\rm sph}}+V_\zeta,\qquad \operatorname{Dom}\Ang(\zeta)=\mathfrak D .
+\end{equation}
+
+\subsection{Finite angular projections}\label{sec:angular-projections}
+
+Finster and Schmid constructed holomorphic spectral projections for the spheroidal operator near the real axis~\cite{finster-schmid}. For $\xi$ off the diagonal spectrum let $R^0_\xi=(\xi-{\Ang_{\rm sph}})^{-1}$. Where $I-V_\zeta R^0_\xi$ is invertible set
+\[
+ R_\xi(\zeta)=R^0_\xi(I-V_\zeta R^0_\xi)^{-1}.
+\]
+Multiplication on either side shows that this is the inverse of $\xi-\Ang(\zeta)$ with range in $\mathfrak D$. Write $a_N=k+N+1$ and let $\Pi_N^0$ retain indices $0,\ldots,N$.
+Call $N$ admissible at $\zeta$ if $8\|V_\zeta\|<a_N$. Since $\|V_\zeta\|\le M^2|\zeta|^2$, all sufficiently large $N$ are admissible throughout any fixed bounded set of frequencies.
+
+\begin{lemma}\label{lem:proj}
+For every admissible $N$ the contour integral satisfies
+\begin{equation}\label{eq:proj}
+ \Pi_N(\zeta)=\frac1{2\pi\ii}\oint_{|\xi|=a_N^2}R_\xi(\zeta)\dd\xi,\qquad
+ \|\Pi_N(\zeta)-\Pi_N^0\|\le\frac{8\|V_\zeta\|}{a_N}.
+\end{equation}
+These finite-rank projections are holomorphic in $\zeta$ and have norm at most two. They commute with $\Ang(\zeta)$ on $\mathfrak D$ and converge strongly to the identity on $\mathfrak h$.
+\end{lemma}
+\begin{proof}
+The circle is midway between $\ell_N$ and $\ell_{N+1}$. At $\xi=a_N^2e^{\ii t}$, $|t|\le\pi$, its distance $d$ from the free spectrum is at least $a_N$ and at least $a_N^2|t|/\pi$ by distance to the nonnegative ray. The Neumann series gives $\|R_\xi-R^0_\xi\|\le2\|V_\zeta\|/d^2$. Integrating with $d\ge(a_N+a_N^2|t|/\pi)/2$ proves~\eqref{eq:proj}.
+
+The resolvent identity on two neighboring circles gives $\Pi_N^2=\Pi_N$ by the Cauchy formula, and on nested circles it gives $\Pi_N\Pi_{N'}=\Pi_{\min(N,N')}$. Holomorphy follows by local inversion. If $\Pi_N u=u$ and $\Pi_N^0u=0$, then $\|u\|\le\|\Pi_N-\Pi_N^0\|\|u\|$, so $u=0$ by~\eqref{eq:proj}. Thus the first $N+1$ coordinates embed the range of $\Pi_N$ into $\mathbb C^{N+1}$. Integrating $\Ang R_\xi=\xi R_\xi-I$ in the graph norm proves invariance and commutation. For each $u\in\mathfrak h$,
+\[
+ \|\Pi_Nu-u\|\le \frac{8\|V_\zeta\|}{a_N}\|u\|+\|\Pi_N^0u-u\|\longrightarrow0 .
+\]
+\end{proof}
+
+\subsection{Regularity and simplicity of the polar eigenfunctions}\label{sec:angular-eigen}
+
+Let $E$ be a finite-dimensional invariant range of such a projection. Set $s_n=\sup_{\|u\|\le1,u\in E}|u_n|$. The five-diagonal bound gives
+\[
+ \ell_n s_n\le\|\Ang|_E\|s_n+
+ M^2|\zeta|^2\sum_{j\ge0,\ |j-n|\le2}s_j .
+\]
+Fix $a>1$ and write $s_n^*=\sup_{j\ge n}s_j$. Once $\ell_n>\|\Ang|_E\|+5a^2M^2|\zeta|^2$ and $n\ge2$, the bound gives $s_n^*\le a^{-2}s_{n-2}^*$. Iterating and using $s_0^*\le1$ gives $s_n\le C_a a^{-n}$. This argument also applies to a single eigenline.
+
+We need only an exponential bound on the basis polynomials. Expand $p_n(1+t)=\sum c_jt^j$. The polynomial equation gives
+\[
+ 2(j+1)(j+k+1)c_{j+1}=(\ell_n-\ell_j)c_j .
+\]
+Thus $|c_j|\le |c_0|(k+n+1)^{2j}/(2^j(j!)^2)$. On $|t|\le3$ the sum is at most $|c_0|e^{3(k+n+1)}$, by comparison with the square of an exponential series. On an interval of length $\delta=\tfrac12 e^{-3(k+n+1)}$ to the left of $1$ the variation is at most $|c_0|/2$. Normalization there gives $1\ge |c_0|^2\delta^{k+1}/(4(k+1))$. Hence $\sup_{|s|\le2}|p_n(s)|\le A_k B_k^n$.
+
+It follows that $\mathcal P_m^{-1}u$ on $E$ has a continuous representative $(\sin\theta)^k\sum_n u_n p_n(\cos\theta)$ with the series analytic in the cosine near $[-1,1]$. Uniform convergence on larger disks justifies termwise differentiation on smaller ones. For a normalized eigenvector of eigenvalue $\nu$ denote its representative by $S$. The diagonal identity and the action of $C_m$ give
+\[
+ -\frac{(\sin\theta\,S')'}{\sin\theta}
+  +\left(\frac{m^2}{\sin^2\theta}-M^2\zeta^2\cos^2\theta\right)S=\nu S,
+ \qquad 0<\theta<\pi .
+\]
+Indeed the two sides coincide in $\mathcal H$ and are continuous in the interior. The factor $(\sin\theta)^k$ at the poles gives finiteness of both integrals
+\begin{equation}\label{eq:angular-moments}
+ E_S=\int_0^\pi\left(|S'|^2+\frac{m^2}{\sin^2\theta}|S|^2\right)\dd\varpi,\qquad
+ S_0=\int_0^\pi \sin^2\theta\,|S|^2\dd\varpi .
+\end{equation}
+The weighted Wronskian $\sin\theta(S_1S_2'-S_1'S_2)$ of two such solutions with equal eigenvalue is constant and vanishes at a pole. Uniqueness of the interior ODE therefore makes them proportional. For real $\omega$, $\Ang(\omega)$ is self-adjoint, and its restriction to each invariant finite range has a simple orthonormal eigenbasis. The union of these ranges is dense in $\mathfrak h$ by Lemma~\ref{lem:proj}. For complex $\zeta$ we will use entire finite ranges, allowing generalized eigenvectors.
+
+\subsection{Two forms of polar point evaluation}\label{sec:observation}
+
+For $u\in\mathfrak D$ there is a continuous representative $\mathcal O_m u=\sum_n u_n Y_n$ with
+\begin{equation}\label{eq:graph}
+ \|\mathcal O_m u\|_\infty\le C\|(1+{\Ang_{\rm sph}})u\|_{\mathfrak h}.
+\end{equation}
+To see this let $g=|Y_n|^2$ have maximum $B$ at $s\le\pi/2$, reflecting the interval if necessary. The equation gives $(\sin\theta\,g')'\ge-2\ell_n B\sin\theta$ and $\sin s\,g'(s)=0$. For $0\le h\le(2\sqrt{\ell_n+1})^{-1}$, the sine on $[s,s+h]$ is at most twice $\sin(s+h)$. Two integrations yield $g(s+h)\ge B(1-2\ell_n h^2)\ge B/2$. On this interval $\sin(s+h)\ge 2h/\pi$. Integrating and using normalization gives $B\le16\pi(\ell_n+1)$. Thus $\sum_n\|Y_n\|_\infty^2/(1+\ell_n)^2$ is uniformly bounded in $m$, proving absolute uniform convergence and~\eqref{eq:graph} by Cauchy--Schwarz.
+
+\begin{lemma}[Point evaluation on a real spectral band]\label{lem:band}
+Let $S_j$ be a finite orthonormal family of polar eigenfunctions for $\Ang(\omega)$ with $\omega$ real. If $L_b\ge1$, $M^2\omega^2\le L_b^2$ and $|\nu_j|\le L_b^2$, then
+\begin{equation}\label{eq:band}
+ \Big\|\sum_j c_j S_j\Big\|_\infty^2
+ \le\frac{\pi^2+8}{d_m}L_b^2\sum_j|c_j|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $f=\sum c_jS_j$ and $g={\Ang_{\rm sph}} f$. Orthogonality gives $\|g\|_{\mathcal H}\le2L_b^2\|f\|_{\mathcal H}$. For $m\ne0$, integrate $(|f|^2)'$ from the north pole, where $f=0$. Then
+\[
+ |m|\,|f(\theta)|^2\le\int_0^\pi
+ \left(|f'|^2+\frac{m^2}{\sin^2\alpha}|f|^2\right)\sin\alpha\dd\alpha
+ =\langle f,g\rangle\le2L_b^2\|f\|_{\mathcal H}^2 .
+\]
+For $m=0$, integration from the nearer pole as in Lemma~\ref{lem:short} gives $\|f'\|_\infty\le\|g\|_{\mathcal H}$. Take an interval of length $h=1/L_b$ containing $\theta$. Its $\der\varpi$-mass is at least $2(h/\pi)^2$, since the minimum is at either end. Averaging $|f(\theta)|^2\le2|f(\alpha)|^2+2h^2\|g\|_{\mathcal H}^2$ there gives the required bound.
+\end{proof}
+
+\subsection{The logarithmic radial equation}\label{sec:radial}
+
+For $x=r-M>0$ set $y=\log x$ and define
+\begin{align}
+ h_*(y)&=2My-2M^2e^{-y},\qquad D(y)=x+2M+2M^2/x,\label{eq:shift}\\
+ b&=2M\zeta,\quad\kappa=2M^2\zeta-Mm,\quad
+ \FF=\zeta x+b+\kappa/x=\zeta D-Mm/x,\label{eq:radial-phase}\\
+ B_m(\zeta,y)&=\exp\big((1/2-\ii b)y+\ii\kappa e^{-y}\big)
+ =\sqrt x\,e^{-\ii\zeta h_*(y)-\ii mM/x}.\label{eq:factor}
+\end{align}
+For any of the seven components define its time moment in the fixed basis by
+\begin{equation}\label{eq:h}
+ \mathcal T_m V(\zeta,x)=\mathcal P_m\int_0^2 e^{\ii\zeta\tau}
+       \widehat V_m(\tau,M+x,\cdot)\dd\tau,\qquad
+ h_m(\zeta,y)=B_m(\zeta,y)\mathcal T_m J(\zeta,e^y).
+\end{equation}
+The moments are entire at fixed $x$, and continuous in $x$ down to zero. The factor $B_m$ incorporates the shifts $t=\tau-h_*(y)$ and $\az=\varphi-M/x$. On bounded subsets of $\Im\zeta=\eta\ge0$ we have
+\[
+ \|h_m(\zeta,y)\|\le C_F\,\mathbf1_{\{y\le\log R_*\}} e^{y/2+\eta h_*(y)} .
+\]
+
+Under the substitutions $T\mapsto-\ii\zeta$, $\Phi\mapsto\ii m$, the radial first derivative coefficient in~\eqref{eq:regular} after changing to $y$ is
+\[
+ 1+(-4\ii Mr\zeta+2\ii Mm)/x=2B_m'/B_m .
+\]
+Multiplication of the transformed unknown by $B_m$ thus removes the first derivative. Using $B_m''/B_m=(1/2-\ii b-\ii\kappa/x)^2+\ii\kappa/x$ gives the equation for the new unknown in $\mathfrak h$,
+\begin{equation}\label{eq:coupled}
+ U''+\big[\FF^2-\tfrac14-\Ang(\zeta)-M^2\zeta^2+2Mm\zeta\big]U=h_m .
+\end{equation}
+This operator identity implements scalar separation on Kerr~\cite{brill-separation}. We justify the transform first for $\zeta=\ii s$ with $s$ large. For a spectral parameter $\nu$ set $\lambda=\nu+M^2\zeta^2-2Mm\zeta$. The scalar homogeneous equation is
+\begin{equation}\label{eq:barrier}
+ w_{yy}+(\FF^2-\mu^2)w=0,\qquad \mu^2=\lambda+\tfrac14 .
+\end{equation}
+For an angular eigenvalue, integration by parts using~\eqref{eq:angular-moments} yields
+\begin{equation}\label{eq:separation}
+ \lambda=E_S+M^2\zeta^2 S_0-2Mm\zeta,\qquad
+ 0\le S_0\le1,\qquad E_S\ge m^2(2-S_0).
+\end{equation}
+The last inequality uses $1/\sin^2\theta\ge2-\sin^2\theta$. For real $\omega$ we take $\mu\ge1/2$, since
+\begin{equation}\label{eq:lambda}
+ \lambda=\int_0^\pi\left(|S'|^2+
+ (m/\sin\theta-M\omega\sin\theta)^2|S|^2\right)\dd\varpi\ge0 .
+\end{equation}
+
+Use the Wronskian $W_y(f,g)=fg_y-f_yg$ and, on the real axis, the conserved flux $J[w]=\Im(\overline w w_y)$. We distinguish this quadratic flux by its argument from the source $J$. For $\Im\zeta\ge0$ and $\zeta\kappa\ne0$ the boundary solutions have leading behavior
+\begin{equation}\label{eq:ray-jost-normalization}
+ w_H^\circ\sim\sqrt{x}\,e^{\ii\kappa/x}x^{-\ii b}\quad(x\downarrow0),
+ \qquad
+ w_I^\circ\sim x^{-1/2}e^{\ii\zeta x}x^{\ii b}\quad(x\to\infty).
+\end{equation}
+Use the real logarithm for powers on the positive axis. With the derivative asymptotics below these conditions determine the solutions. Their Green kernel is
+\begin{equation}\label{eq:kernel}
+ \mathcal G_{\zeta,\nu}(y,z)=
+ \frac{w_H^\circ(\min\{y,z\})w_I^\circ(\max\{y,z\})}
+      {W_y(w_H^\circ,w_I^\circ)} .
+\end{equation}
+Its first derivative in $y$ has jump one. The next two sections establish nonvanishing of the denominator and estimates uniform in the real angular spectrum.
+
+\section{Boundary solutions on a common complex ray}
+\label{sec:scalar-ray-current}
+
+\subsection{One integral equation at the two ends}\label{sec:volterra}
+
+In this section $k$ denotes the endpoint frequency. Take $(z,k,k')=(x,\zeta,\kappa)$ at infinity and $(x^{-1},\kappa,\zeta)$ at the horizon. With $w=z^{-1/2}U$ both equations become
+\begin{equation}\label{eq:scalar-two-end-ode}
+ U_{zz}+\left[\left(k+\frac b z+\frac{k'}{z^2}\right)^2
+                    -\frac{\lambda}{z^2}\right]U=0 .
+\end{equation}
+For $k\ne0$ put $Z=-\ii kz$, $c=-\ii kk'$ and write
+\[
+ U=e^{-\ii b\log(-\ii k)}e^{-Z+\ii b\log Z}a(Z),\qquad
+ Q(Z)=e^{-2Z+2\ii b\log Z} .
+\]
+On the positive $z$ axis the prefactor is $e^{\ii kz}z^{\ii b}$. Using the principal logarithm gives $(Qa')'=-QVa$ with
+\[
+ V(Z)=\frac{2\ii c-\lambda-\ii b}{Z^2}+\frac{2bc}{Z^3}+\frac{c^2}{Z^4}.
+\]
+On $\Re Z\ge0$, $|Z|\ge R\ge1$ use real translations and define
+\begin{equation}\label{eq:volterra}
+ \begin{aligned}
+ (\mathcal T a)(Z)&=\int_0^\infty
+       \frac{Q(Z+t)}{Q(Z)}V(Z+t)a(Z+t)\dd t,\\
+ a(Z)&=1-\int_0^\infty(\mathcal T a)(Z+s)\dd s .
+ \end{aligned}
+\end{equation}
+For $\Im b\ge-1$ the ratio in the first line satisfies
+\[
+ \frac{|Q(Z+t)/Q(Z)|}{|Z+t|^2}
+ \le e^{4\pi|\Re b|}\frac{e^{-2t}}{|Z|^2},\qquad
+ 2|Z+s|\ge |Z|+s\quad(s,t\ge0).
+\]
+Indeed the modulus of $Z$ is nondecreasing under these translations, and the change of argument has absolute value at most $2\pi$. On a bounded parameter set the double integrand is bounded by $C\|a\|_\infty e^{-2t}(|Z|+s)^{-2}$. Choose $R$ uniformly so the integral operator has norm at most $1/2$ on bounded continuous amplitudes. The unique fixed point has norm at most two. Uniform limits of the iterates are holomorphic in the interior, by the same majorant on compact sets.
+
+Shifting the lower integration limit in the second line gives $a'=\mathcal T a$ along horizontal rays. Multiplying the first line by $Q$ and differentiating yields $(Qa')'=-QVa$. Holomorphy identifies these derivatives with complex derivatives, and the integrals also extend continuously to the edges. In particular
+\begin{equation}\label{eq:scalar-sector-asymptotic}
+ |a-1|\le C/|Z|,\qquad |a'|\le C/|Z|^2 .
+\end{equation}
+
+\subsection{Continuation and dependence on the parameters}\label{sec:volterra-hol}
+
+In complex logarithmic radius $Y$ put $z=e^{\epsilon Y}$ with $\epsilon=1$ at infinity and $\epsilon=-1$ at the horizon. The state is
+\[
+ (w,w_Y)=e^{-\epsilon Y/2}\big(U,\epsilon(zU_z-U/2)\big).
+\]
+The open strip cut out by
+\[
+ \epsilon\Re Y>\log(R/|k|),\qquad
+ -\arg k<\epsilon\Im Y<\pi-\arg k
+\]
+maps into the interior of the translated domain. The state solves~\eqref{eq:barrier} there. The coefficient in this equation is entire in $Y$. Starting from one point of the strip, successive integration of the first-order state equation on each disk gives a normally convergent series, with $n$th term bounded by $C^n|Y-Y_0|^n/n!$ times the initial norm. Uniqueness gives one entire state agreeing on the strip and, by continuity, on its edges where $|Z|>R$. This includes the axis for real nonzero $k$. In particular the Wronskian may be evaluated on a rotated line.
+
+For parameters near a fixed noncritical pair $(\zeta,\nu)$ in the closed upper frequency half-plane choose a common $R$ and an anchor $Y_0$ strictly inside the strip. Fixed points for two cutoffs agree on the smaller domain by uniqueness in~\eqref{eq:volterra}. The iterates and the first tail integral are continuous in the parameters and holomorphic along holomorphic parameter paths in the open half-plane. The bound with $\Im b\ge-1$ also permits a small open neighborhood of a noncritical real frequency at the anchor. The same properties pass to the entire state by the disk series. Thus the two states are jointly continuous up to noncritical real parameters, and the quotient~\eqref{eq:kernel} is holomorphic along such paths wherever its denominator is nonzero.
+
+\subsection{A lower bound up to both thresholds}
+Let $\eta=\Im\zeta\ge0$ and $\zeta\kappa\ne0$. Write $E=E_S$ in~\eqref{eq:separation}. The following estimate uses only $E\ge0$ and $0\le S_0\le1$ in that formula.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Quantitative mode stability in the upper half-plane]\label{lem:upper-half-plane}
+For each $K_0\ge1$ there is a constant $c=c(M,K_0)>0$ such that
+\begin{equation}\label{eq:scalar-ray-lower}
+  \boxed{\quad
+   |W_y(w_H^\circ,w_I^\circ)|\ge c\,|\zeta\kappa|^{1/2}
+   \qquad (\max\{|\zeta|,|m|,|\lambda|\}\le K_0).
+  \quad}
+\end{equation}
+In particular no nonzero separated scalar solution in the open upper half-plane
+satisfies both boundary conditions. The bound leaves the boundary conditions at
+$\zeta\kappa=0$ unspecified.
+\end{lemma}
+
+\begin{proof}
+\emph{Continuation of both ends to a common ray.}
+Write $\alpha=\arg\zeta$ and $\beta=\arg\kappa$ with values in $[0,\pi]$, and let
+\[
+ \vartheta=(\beta-\alpha)/2,\quad \psi=(\alpha+\beta)/2,
+ \quad x=e^{\ii\vartheta}t,\quad t>0,\quad
+ \mathfrak a=|\zeta|t+|\kappa|/t.
+\]
+Then $\zeta x+\kappa/x=e^{\ii\psi}\mathfrak a$. Along this ray we retain the notation
+$\der/\der y=t\,\der/\der t$. Analytic continuation preserves the Wronskian of the two
+solutions. The arguments of $kz$ at the two ends both equal $\psi$, so the endpoint estimates above apply on this ray.
+
+\proofstep{A radial integral with a definite sign}
+Set $\mathfrak q=\FF^2-\lambda-1/4$. Direct expansion gives
+\[
+ \mathfrak q=e^{2\ii \psi}\mathfrak a^2+4M\zeta e^{\ii\psi} \mathfrak a
+        +(4-S_0)M^2\zeta^2+2Mm\zeta-E-1/4 .
+\]
+For $J_\alpha(w)=\operatorname{Im}(e^{-\ii\alpha}\overline w w_y)$, using
+$w_{yy}=-\mathfrak q w$ and $2\psi-\alpha=\beta$ yields
+\begin{equation}\label{eq:scalar-ray-positive}
+ \begin{aligned}
+ -\partial_y J_\alpha(w)
+  ={}&\sin\alpha\,|w_y|^2\\
+    &+\big\{ \mathfrak a^2\sin\beta+4M|\zeta| \mathfrak a\sin\psi\\
+    &\hspace{2.8em}
+       +\big[(4-S_0)M^2|\zeta|^2+E+1/4\big]\sin\alpha\big\}|w|^2 .
+ \end{aligned}
+\end{equation}
+All terms are nonnegative. If $h=\sin\psi>0$, the two solutions decay exponentially at their respective ends. Set $t_{\mathrm b}=1$ and put $u_H=w_H^\circ/\sqrt{|\kappa|}$, $u_I=w_I^\circ/\sqrt{|\zeta|}$. Integrating from the two ends shows that at $t_{\mathrm b}$ the currents $J_\alpha(u_H)$ and $J_\alpha(u_I)$ are negative and positive respectively.
+
+Put $s=|kz|$. Choose $s_0>\max(|\zeta|,|\kappa|)$ uniformly large enough that $|a|\ge1/2$ and~\eqref{eq:scalar-sector-asymptotic} holds. At each end take $s_0\le s\le s_0+h^{-1}$. There $\mathfrak a\ge s$, $|\der y|=\der s/s$ and
+\begin{equation}\label{eq:scalar-ray-tail}
+ |u_j|^2\ge c/s,\qquad |(u_j)_y|^2\ge cs/4,\qquad j=H,I .
+\end{equation}
+Indeed $|e^{\ii kz}|=e^{-hs}\ge e^{-s_0-1}$ and $|z^{\ii b}|=e^{-\Re b\arg z}(s/|k|)^{-2M\eta}$. For $\eta>0$, $|k|\ge c_M\eta$ and $2h\ge\sin\alpha=\eta/|\zeta|$, so $\eta\log(s/|k|)$ is bounded above uniformly. For $\eta=0$ the modulus of the power depends only on the argument. In $(u_j)_y/u_j$ the leading term $\pm\ii kz$ has modulus $s$ and the remaining terms are uniformly bounded. Increasing $s_0$ if necessary gives $|(u_j)_y|\ge s|u_j|/2$.
+
+Insert~\eqref{eq:scalar-ray-tail} in~\eqref{eq:scalar-ray-positive}. Integrating the terms involving $\sin\alpha,\sin\beta$ over the full segment and the mixed term over $[s_0,s_0+1]$ gives, for $j=H,I$,
+\[
+ |J_\alpha(u_j)(t_{\rm b})|\ge c\,\frac{\sin\alpha+\sin\beta}{h}
+ =2c\cos\vartheta,\qquad
+ |J_\alpha(u_j)(t_{\rm b})|\ge c\,\frac{4M|\zeta|h}{s_0+1}.
+\]
+The first bound suffices if $\cos\vartheta\ge1/4$. Otherwise $|\psi-\pi/2|\le\pi/2-|\vartheta|$ gives $h\ge|\sin\vartheta|>\sqrt{15}/4$, so the second suffices when $|\zeta|$ stays away from zero.
+
+It remains to consider $\cos\vartheta<1/4$ and $|\zeta|$ sufficiently small. Then $\cos(2\psi)\le-7/8$. Using $4M|\zeta|\mathfrak a\le\mathfrak a^2/4+16M^2|\zeta|^2$ gives
+\[
+ \Re\mathfrak q\le-5\mathfrak a^2/8+20M^2|\zeta|^2+2MK_0|\zeta|-1/4
+ \le-\mathfrak a^2/2
+\]
+for $|\zeta|$ small in terms of $M,K_0$. Take $J_*(w)=-\Re(\overline w w_y)$. Then $-\partial_y J_*=|w_y|^2-\Re\mathfrak q\,|w|^2$. By~\eqref{eq:scalar-ray-tail}, on $[s_0,s_0+1]$ we have $-\partial_y J_*(u_j)\ge (s^2/2)(c/s)=cs/2$. Integration with $|\der y|=\der s/s$ gives $-J_*(u_H),J_*(u_I)\ge c/2$ at $t_{\rm b}$.
+
+Both currents have the form $J(w)=L_0(\overline w w_y)$ with $L_0(z)=\Im(\gamma_0 z)$, where $\gamma_0=e^{-\ii\alpha}$ or $-\ii$. The strict signs imply $u_H,u_I\ne0$ at $t_{\rm b}$. Applying $|L_0(z)|\le|z|$ to the difference of the logarithmic derivatives gives
+\[
+ |W_y(u_H,u_I)|
+ \ge \frac{|u_I|}{|u_H|}|J(u_H)|+
+       \frac{|u_H|}{|u_I|}|J(u_I)|
+ \ge 2\sqrt{|J(u_H)J(u_I)|}.
+\]
+If $h=0$, then $\zeta,\kappa$ are real with the same sign. On the original axis the
+fluxes of $u_H,u_I$ are $-\operatorname{sgn}\kappa$ and $\operatorname{sgn}\zeta$,
+respectively, so the inequality applies directly. Restoring the two factors proves
+\eqref{eq:scalar-ray-lower}.
+\end{proof}
+
+\section{The weighted real-frequency Green kernel}\label{sec:linear-green}
+
+Let $\omega>0$, $\kappa\ne0$ and use the real angular eigenvalues.
+The asymptotic conditions \eqref{eq:ray-jost-normalization} and the
+derivative estimates in \eqref{eq:scalar-sector-asymptotic} give the
+unit-flux solutions
+\[
+ w_H=w_H^\circ/\sqrt{|\kappa|},\qquad w_I=w_I^\circ/\sqrt{\omega},
+ \qquad J[w_H]=-\operatorname{sgn}\kappa,\qquad J[w_I]=1 .
+\]
+The kernel \eqref{eq:kernel} is independent of these normalizations.
+Suppress the spectral indices on $\mathcal G$ and put
+\begin{equation}\label{eq:all-D}
+ D_*=1+\log\left(1+\frac{\mu}{\sqrt{|\omega\kappa|}}\right),
+ \qquad B(y)=\omega x+|\kappa|/x .
+\end{equation}
+
+\Needspace{7\baselineskip}
+\begin{proposition}[Weighted real-frequency Green kernel]\label{thm:real-green}
+For every $m\in\mathbb Z$, every polar eigenvalue and every such frequency,
+\begin{equation}\label{eq:green-all}
+ \boxed{\quad
+  \sup_{y,z\in\mathbb R}
+   \left(1+\sqrt{B(y)}+\sqrt{B(z)}\right)|\mathcal G(y,z)|
+       \le C D_*^2 .
+ \quad}
+\end{equation}
+For $\omega<0$ the same estimate holds with $B=|\omega|x+|\kappa|/x$.
+\end{proposition}
+
+To include both signs put $\epsilon=\operatorname{sgn}\omega$ and $(\omega_+,m_+,\kappa_+)=(|\omega|,\epsilon m,\epsilon\kappa)$. Then $\kappa_+=2M^2\omega_+-Mm_+$ and
+\[
+ \FF^2=\big(\omega_+x+2M\omega_++\kappa_+/x\big)^2,\qquad
+ \omega_+\kappa_+=\omega\kappa,\qquad m_+\omega_+=m\omega .
+\]
+Both $\nu$ and $\lambda$ are unchanged. The estimates for the two normalized solutions use the moduli of their currents and whether their signs agree. These data are preserved, since the currents are $-\operatorname{sgn}\kappa$ and $\operatorname{sgn}\omega$ before the sign change. Thus it suffices to use positive frequency notation below.
+
+The signs of the two fluxes immediately control the Wronskian for
+$\kappa>0$. For $\kappa<0$ they agree. The following barrier estimate
+compensates for this loss of sign at high frequencies.
+
+\subsection{The superradiant barrier}\label{sec:linear-barrier}
+
+Suppose $\kappa<0$, equivalently $m>0$ and $0<\omega<m/(2M)$.
+The square in \eqref{eq:lambda} is at least $(m-M\omega)^2\ge m^2/4$.
+In particular $b<m\le2\mu$. The function $\FF$ increases strictly
+from $-\infty$ to $+\infty$ and satisfies
+\begin{equation}\label{eq:Fderiv}
+ \FF_y^2=(\FF-b)^2-4\omega\kappa,
+ \qquad \FF_{yy}=\FF-b,
+ \qquad 0<-4\omega\kappa\le m^2/2 .
+\end{equation}
+Thus $\{|\FF|<\mu\}$ is a barrier separating two oscillatory regions.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Wronskian lower bound in the superradiant band]\label{lem:superradiant-barrier}
+Let $w_H$ and $w_I$ be the solutions ingoing at the horizon and outgoing at infinity,
+respectively, normalized by $J[w_H]=J[w_I]=1$. Throughout the superradiant band above
+there are uniform constants $c,C>0$ and $\mu_0$ such that for $\mu\ge\mu_0$,
+\begin{equation}\label{eq:Wr-flux}
+ |W_y(w_H,w_I)|\ge C^{-1}e^{c\mu}.
+\end{equation}
+The constants are uniform up to both ends of the open superradiant interval.
+\end{lemma}
+
+\begin{proof}
+\emph{Propagation from the two ends to the turning points.}
+Use an outward coordinate $\xi$ at either end, so $f=|\FF|$ increases there. For $Q=f^2-\mu^2>0$ define
+\begin{equation}\label{eq:tailenergy}
+ p=\sqrt Q,\qquad s=\frac{Q'}{4Q},\quad D_w=w'+s w,\qquad
+ \mathcal E=p|w|^2+|D_w|^2/p .
+\end{equation}
+Here derivatives are in $\xi$. Since $D_w'=sD_w+(s'-s^2-p^2)w$ and $p'=2ps$,
+\begin{equation}\label{eq:tailerror}
+ \mathcal E'=\frac{2(s'-s^2)}p\Re(\bar w D_w),\qquad
+ |\mathcal E'|\le\frac{|s'-s^2|}{p}\mathcal E .
+\end{equation}
+Consequently $\mathcal E e^{-g}$ is nondecreasing whenever $-g'\ge|s'-s^2|/p$. On $f\ge5\mu$ one has $3f/5\le f'\le3f/2$, $|f''|\le7f/5$ by~\eqref{eq:Fderiv}. Thus $p\ge f/2$, $|s|\le1$ and $|s'|\le6$, by differentiation of $s=ff'/(2Q)$. We can take $g=128/f$.
+
+At the corresponding end put $X=|\kappa|/x$ or $X=\omega x$. By~\eqref{eq:scalar-sector-asymptotic}, eventually $|w|^2\le4/X$, $|w'|^2\le4X$ and $X/4\le p\le2X$. Where $|s|\le p$,
+\[
+ \mathcal E\le3p|w|^2+2|w'|^2/p,\qquad
+ |w'|^2+Q|w|^2\le3p\mathcal E .
+\]
+The two terms in the first upper bound are at most $24$ and $32$ sufficiently far out, so $\mathcal E\le56$ there. At $f=5\mu$ for $\mu\ge12$ we have $g\le4$ and $p\le5\mu$. Thus $|w'|^2+Q|w|^2\le 3(5\mu)56e^4=C_0\mu$ with $C_0=840e^4$. The derivative of this last energy is $Q'|w|^2\ge0$. Propagation inwards gives $|w'|\le H_0=\sqrt{C_0\mu}$ at the turning point.
+
+\proofstep{Amplitude growth in the forbidden region}
+From each turning point introduce a coordinate $\xi$ increasing towards the center
+$\FF=0$ of the barrier, with $\der y/\der\xi=1$ on the left and $-1$ on the right. Set
+$u=|w|$. Since $|J|=1$, the amplitude $u$ stays positive, and \eqref{eq:barrier} implies
+\begin{equation}\label{eq:amplitude}
+ u_{\xi\xi}=(\mu^2-\FF^2)u+u^{-3},\qquad
+ \frac{\der}{\der\xi}\bigl(u_\xi^2+u^{-2}\bigr)=2(\mu^2-\FF^2)u u_\xi.
+\end{equation}
+At the turning point $u_\xi^2+u^{-2}=|w_y|^2\le C\mu$. Inside the barrier
+$u_{\xi\xi}>0$, so any decrease must precede any increase. On a decreasing interval
+\eqref{eq:amplitude} shows that $u_\xi^2+u^{-2}$ is nonincreasing. Hence $u\ge
+c\mu^{-1/2}$ and $u_\xi\ge-C\sqrt\mu$ on the entire inward interval.
+
+More precisely $u\ge H_0^{-1}$ and $u_\xi\ge-H_0$. For $|\FF|\le\mu/2$,~\eqref{eq:Fderiv} gives $\FF_y\le3\mu$. The distance from either level $\pm\mu/2$ to the center is at least $1/6$. There $u_{\xi\xi}\ge(\mu/2)^2u$. If $\mu\ge48C_0$, integration over the first $1/12$ makes $u_\xi$ nonnegative. On the remaining length $l\ge1/12$, compare with $\cosh(\mu l/2)$ starting at that point. Indeed for $v''\ge k^2v$, $v(0)>0$, $v'(0)\ge0$, the derivative of $v'\cosh(ks)-kv\sinh(ks)$ is nonnegative. This gives $v'/v\ge k\tanh(ks)$ and $v\ge v(0)\cosh(ks)$. At the center, therefore,
+\[
+ u\ge(2H_0)^{-1}e^{\mu/24},\qquad u_\xi/u\ge\mu/6 .
+\]
+The inward coordinates have opposite orientations. The real parts of the two logarithmic derivatives in $y$ differ by at least $\mu/3$. Multiplication by $|w_H w_I|$ gives $|W_y|\ge e^{\mu/12}/(12C_0)$.
+\end{proof}
+
+\subsection{Scales in the oscillatory regions}\label{sec:scales}
+
+For $\kappa<0$ the function $\FF$ is strictly increasing. For $\kappa>0$ set $x_0=\sqrt{\kappa/\omega}$ and $y_0=\log x_0$. Then
+\begin{equation}\label{eq:cosh}
+ \FF=b+c_0\cosh(y-y_0),\qquad c_0=2\sqrt{\omega\kappa}.
+\end{equation}
+When a barrier is present, the two endpoints of $|\FF|<\mu$ are turning points.
+Otherwise we divide the line at the minimum, allowing the turning points to coalesce. In
+each oscillatory region introduce a coordinate $\xi\ge0$ increasing outwards from the
+turning point or minimum. On each side write
+\[
+ f=|\FF|=f_0+c\sinh\xi+d(\cosh\xi-1),\qquad
+ p^2=f^2-\mu^2,\qquad p_0^2=f_0^2-\mu^2 .
+\]
+Here $c=f'(0)\ge0$, $d=f''(0)$ and $f_0\ge\mu$. For $\kappa<0$ we have $f_0=\mu$,
+$c=B(0)$ and $|d|\le c\le C f_0$, where $B(0)$ denotes the value at the starting point
+on this side. The last bound uses \eqref{eq:lambda} and \eqref{eq:Fderiv}. For
+$\kappa>0$ we have $d=B(0)$ and $0\le c\le d\le f_0$. In both cases $c+d>0$ and $c+\max(d,0)\le8f_0$.
+
+With $y_b=\log\sqrt{|\kappa|/\omega}$ we have
+\[
+ B(y)=2\sqrt{\omega|\kappa|}\cosh(y-y_b).
+\]
+On $|\FF|\le C_0\mu$ we have $B\le C_1\mu$. For $\kappa>0$ use
+$B=\FF-b$. For $\kappa<0$ use $B^2=(\FF-b)^2+4\omega|\kappa|$,
+$b<m\le2\mu$ and \eqref{eq:Fderiv}. The set is therefore contained
+in an interval of length at most
+$2\log(1+C_1\mu/\sqrt{\omega|\kappa|})$. This estimate also covers
+the full forbidden interval whenever one is present.
+
+Set $Q=p^2$. Choose a matching point $a_*$ and scale $H\ge1$ by
+\begin{equation}\label{eq:match}
+ \begin{aligned}
+ Q(1)\ge1 &: \quad 0<a_*\le1,\quad a_*^2 Q(a_*)=1,\quad H=a_*^{-1},\\
+ Q(1)<1 &: \quad a_*>1,\quad Q(a_*)=1,\quad H=1 .
+ \end{aligned}
+\end{equation}
+Here $Q$ is nondecreasing and tends to infinity, so these choices exist. In the second case $f\le\sqrt{\mu^2+1}\le\sqrt5\,\mu$ up to $a_*$, hence $a_*\lesssim D_*$. Always $Q(a_*)=H^2$ and $H^{-1}\le a_*$.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Amplitude in the oscillatory region]\label{lem:oscillatory-amplitude}
+Let $a$ denote the unit-flux solution determined by the infinite end on this side. Then
+\begin{equation}\label{eq:scalar-turn-amplitude}
+ |a(\xi)|\le \frac{C D_*}{\sqrt{\max\{H,p(\xi)\}}},
+ \qquad
+ \sqrt{1+B(\xi)}\,|a(\xi)|\le C D_*\sqrt H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $d_+=\max(d,0)$. For $0\le\xi\le1$,
+\begin{equation}\label{eq:ray-turn-comparison}
+ \begin{aligned}
+  Q&\asymp p_0^2+f_0(c\xi+d_+\xi^2),\\
+  |Q'|&\le C f_0(c+d_+\xi),\qquad
+  |Q''|\le C f_0(c+d_+).
+ \end{aligned}
+\end{equation}
+Indeed, $f\asymp f_0$. If $d<0$, then $f'\ge c e^{-\xi}$. For $d\ge0$ compare the
+hyperbolic functions directly. For $\xi\ge1$ we have $|f''|\le C f'$ and $f'\le C f$,
+hence $|Q''|\le C Q'$ and $0\le Q'\le C Q$. The last bound uses $f'\le C(f-f_0)$, which
+in the case $d<0$ follows by writing $f-f_0=(c+d)\sinh\xi+|d|(1-e^{-\xi})$.
+
+At $\xi=1/H$ we have $Q\le H^2$, so $f_0 c\lesssim H^3$ and $f_0d_+\lesssim H^4$. Since $c\le8f_0$ and $d_+\le8f_0$, these imply $B(0)\lesssim H^2$. For $\kappa<0$, the function $B=\sqrt{(\FF-b)^2+4\omega|\kappa|}$ is $1$-Lipschitz in $\FF$. For $\kappa>0$, $B=\FF-b$. Thus
+\begin{equation}\label{eq:scalar-turn-B}
+ B(\xi)\le B(0)+f-f_0\le C H^2+p(\xi).
+\end{equation}
+
+Apply~\eqref{eq:tailenergy}--\eqref{eq:tailerror} to $a$ on $[a_*,\infty)$. The end estimates there give $\mathcal E\le56$ eventually, since $p$ is asymptotic to the dominant exponential and $s$ stays bounded. For $\xi\ge\max(1,a_*)$ the inequality $|s'-s^2|/p\lesssim Q'/Q^{3/2}$ allows $g=C/p$ in the monotonicity formula. On $[a_*,1]$ when $a_*<1$,~\eqref{eq:ray-turn-comparison} gives
+\[
+ \frac{|Q'|}{Q}\lesssim\xi^{-1},\quad
+ \frac{|Q''|}{Q}\lesssim\xi^{-2},\quad
+ \frac{|s'-s^2|}{p}\lesssim\frac1{H\xi^2}.
+\]
+Here take $g=C/(H\xi)$, which is uniformly bounded since $Ha_*=1$. Consequently $\mathcal E$ is uniformly bounded throughout $[a_*,\infty)$ and $|a|\lesssim p^{-1/2}$ there. At $a_*$, $|s|\lesssim H$ gives $|a'|^2+Q|a|^2\lesssim H$. This energy decreases inwards. Integrating $|a'|\lesssim\sqrt H$ on $[0,a_*]$ gives $|a|\lesssim D_*/\sqrt H$ by~\eqref{eq:match}. This proves the first estimate, and~\eqref{eq:scalar-turn-B} gives the second.
+\end{proof}
+
+\subsection{Matching across the barrier}
+
+\begin{proof}[Proof of Proposition~\ref{thm:real-green}]
+\proofstep{Points in the oscillatory regions}
+We first claim that
+\begin{equation}\label{eq:scalar-flux-global}
+ |W_y(w_H,w_I)|\ge c>0 .
+\end{equation}
+For $\kappa>0$ the fluxes have opposite signs. In fact, with
+$u=w_H$ and $v=w_I$,
+\[
+ |W_y(u,v)|\ge |u v|\left|\Im\left(\frac{v_y}v-\frac{u_y}u\right)\right|
+    =\frac{|u|}{|v|}+\frac{|v|}{|u|}\ge2 .
+\]
+In the strictly superradiant case use Lemma~\ref{lem:superradiant-barrier}
+for large $\mu$. Bounded $\mu$ implies bounded $|m|,|\omega|,|\lambda|$, so
+Lemma~\ref{lem:upper-half-plane} gives the result upon dividing
+\eqref{eq:scalar-ray-lower} by $\sqrt{|\omega\kappa|}$. The constant is thus independent
+of the mode.
+
+When both points lie on the same side let $a$ be the normalized solution from that end and $b_1$ the other solution. Since $|W_y(a,\bar a)|=2$, the functions $a,\bar a$ form a basis. In $b_1=A_1a+A_2\bar a$ the coefficients are constant, $2|A_2|=|W_y|$ and conservation of the two unit fluxes gives $\big||A_1|^2-|A_2|^2\big|=1$. Hence $|A_1|\le |A_2|+1$ and
+\[
+ \frac{|b_1(y)|}{|W_y|}\le (1+1/c)|a(y)|,\qquad
+ |\mathcal G(y,z)|\le (1+1/c)|a(y)a(z)|.
+\]
+By~\eqref{eq:scalar-turn-amplitude}, the weighted estimate for one factor and the unweighted estimate for the other cancel $\sqrt H$. This yields $C D_*^2$ with the weight at either point. For points on opposite sides, placing the weight on side $i$ gives
+\[
+ C D_*^2\sqrt{H_i/H_j}\,|W_y|^{-1},
+\]
+where $j$ is the opposite side. If $\kappa>0$ the outward profiles are identical by reflection, so the matching scales can be chosen equal. If $\kappa<0$, $f_0=\mu$ and $Q(\xi)\lesssim\mu^2$ on $[0,1]$, giving $1\le H\lesssim1+\mu$ on either side by~\eqref{eq:match}. The exponential bound~\eqref{eq:Wr-flux} absorbs the ratio at large $\mu$ and~\eqref{eq:scalar-flux-global} suffices otherwise. This includes both turning points and completes the proof when there is no forbidden interval.
+
+\proofstep{Points inside the barrier}
+Let $I=(l,r_1)$ be the forbidden interval. Its length is at most $C D_*$ and $V=\mu^2-\FF^2$ is positive there.
+Solve $u''=Vu$ with $u_l(l)=0$, $u_l'(l)=1$ and $u_r(r_1)=0$, $u_r'(r_1)=-1$. Positivity follows by continuation from each endpoint, since while the solution is positive its inward slope is nondecreasing. The determinant
+\[
+ d=u_l'u_r-u_lu_r'=u_r(l)=u_l(r_1)>0
+\]
+is constant. Define
+\[
+ P_l=u_r/d,\qquad P_{r_1}=u_l/d,\qquad
+ G_D(y,z)=u_l(\min(y,z))u_r(\max(y,z))/d
+\]
+for $y,z\in\overline I$ and set $G_D=0$ for $z\notin\overline I$. For any homogeneous solution $u$ the Wronskians $W_y(u_l,u)=-u(l)$ and $W_y(u,u_r)=-u(r_1)$ give $u(y)=P_l(y)u(l)+P_{r_1}(y)u(r_1)$. For $z\in\overline I$, write $W=W_y(w_H,w_I)$. Eliminating the endpoint values with the same identities gives
+\[
+ \begin{aligned}
+ w_H(r_1)w_I(z)-w_H(z)w_I(r_1)&=-u_r(z)W,\\
+ w_H(z)w_I(l)-w_H(l)w_I(z)&=-u_l(z)W.
+ \end{aligned}
+\]
+For $y\le z$ interpolate $w_H(y)$ and apply the first identity. For $y\ge z$ interpolate $w_I(y)$ and use the second. When $z\notin\overline I$ the kernel is already homogeneous in $y$ on $I$. In all cases, for $y\in\overline I$,
+\begin{equation}\label{eq:scalar-barrier-split}
+ \mathcal G(y,z)=-G_D(y,z)
+      +\sum_{i\in\{l,r_1\}}P_i(y)\mathcal G(i,z).
+\end{equation}
+Monotonicity gives $0\le P_i\le1$. If $y\notin I$ and $z\in I$, reverse the arguments in~\eqref{eq:scalar-barrier-split}. The Dirichlet term vanishes, so the bound for $\sqrt{1+B(y)}\,|\mathcal G(y,z)|$ at the two exterior endpoints extends to all $z$ at a cost of at most two. For $y\in I$ we need
+\begin{equation}\label{eq:scalar-poisson-weight}
+  \sqrt{1+B(y)}\,P_i(y)\le C\sqrt{1+B(i)} .
+\end{equation}
+For $\kappa>0$, $B=\FF-b$ never exceeds its turning-point value. Suppose $\kappa<0$. The bound is immediate if $B(y)\le e(1+B(i))$. Otherwise $|i-y|\ge1$, since $|B'|\le B$ implies
+\[
+ e^{-|t-y|}B(y)\le B(t)\le e^{|t-y|}B(y).
+\]
+Take the segment at distances $1/4$ to $1/2$ from $y$ towards $i$. Each of its points $t$ lies at least $1/4$ from either endpoint. Integrating $\FF'=B$ on both sides of $t$ over length $1/8$ gives $\mu\pm\FF(t)\ge e^{-1}B(y)/8=:k$. Hence $V\ge k^2$ on this segment. As one moves towards $i$, $P_i$ is nondecreasing and $P_i''=VP_i$. Hyperbolic comparison over the segment of length $1/4$ gives $P_i(y)\cosh(k/4)\le1$. Since $2\cosh s\ge1+s$ for $s\ge0$, this proves~\eqref{eq:scalar-poisson-weight}.
+
+Monotonicity of $u_l,u_r$, the determinant formula and convexity imply
+\begin{equation}\label{eq:scalar-dirichlet-diagonal}
+ 0\le G_D(y,z)\le G_D(y,y)
+ \le\min\left\{\frac{u_l(y)}{u_l'(y)},\frac{u_r(y)}{-u_r'(y)}\right\}
+ \le\min(y-l,r_1-y).
+\end{equation}
+If $B(y)<1$, the last bound is at most $|I|$. For $B(y)\ge1$ put $a_0=B(y)^{-1/2}$. If $y$ lies within $2a_0$ of either endpoint we obtain $G_D(y,z)\le2a_0$.
+Otherwise let $|t-y|\le a_0$. Then $t\pm a_0\in I$ and $B\ge e^{-2}B(y)$ between these two points. If $\kappa<0$, integrating $\FF'=B$ gives $\mu\pm\FF(t)\ge e^{-2}a_0 B(y)$. If $\kappa>0$, then
+\[
+ \mu-\FF(t)\ge \tfrac12\big(\FF(t+a_0)+\FF(t-a_0)-2\FF(t)\big)
+      =B(t)(\cosh a_0-1)\ge e^{-2}/2 ,
+\]
+and $\mu+\FF(t)\ge\mu\ge B(y)$. Thus in either case $V\ge k_0^2$ on $[y-a_0,y]$ for $k_0=e^{-2}\sqrt{B(y)}/2$. The hyperbolic comparison used in Lemma~\ref{lem:superradiant-barrier} gives
+\[
+ G_D(y,z)\le\frac{u_l(y)}{u_l'(y)}
+       \le\frac{\cosh(k_0a_0)}{k_0\sinh(k_0a_0)}\lesssim a_0 .
+\]
+It follows that $\sqrt{1+B(y)}\,G_D(y,z)\le C D_*$. Substituting in
+\eqref{eq:scalar-barrier-split} and using symmetry of the kernel proves
+\eqref{eq:green-all}.
+\end{proof}
+
+\subsection{The radial weight in the physical field}\label{sec:physical-weight}
+
+For a real angular eigenvalue, the two expressions for $\lambda$ in Section~\ref{sec:radial} give identical endpoint parameters by~\eqref{eq:separation}. The amplitudes agree on a common tail by uniqueness in~\eqref{eq:volterra}, so the states agree at a point of the strip and hence everywhere by uniqueness of the state equation. Thus~\eqref{eq:green-all} applies to the same kernel~\eqref{eq:kernel} that we use at complex frequencies.
+
+For any noncritical $\omega\in\mathbb R$ we have $|B_m(\omega,y)|=\sqrt{x}$. Define
+\[
+ J_m^*(\omega)=|\omega|^{-1/2}+M|\kappa|^{-1/2},\qquad
+ L_m^*(\omega)=1+\log\big(1+|\omega\kappa|^{-1/2}\big).
+\]
+The inequality $r/\sqrt{x}=\sqrt{x}+M/\sqrt{x}\le J_m^*(\omega)\sqrt{B(y)}$ converts~\eqref{eq:green-all} directly to a bound for the field. For a normalized eigenvector $e_j$ of eigenvalue $\nu_j$ let
+\begin{equation}\label{eq:real-coeff}
+ a_j(\omega,y)=\int_{\mathbb R}\mathcal G_{\omega,\nu_j}(y,z)
+                  \langle e_j,h_m(\omega,z)\rangle\dd z .
+\end{equation}
+Using $x'=e^z$ in~\eqref{eq:h} yields
+\begin{equation}\label{eq:green-source}
+ \frac r{\sqrt x}|a_j(\omega,y)|\le
+ C J_m^*(\omega)D_{*,j}^2\int_0^{R_*}
+  \frac{|\langle e_j,\mathcal T_m J(\omega,x')\rangle|}{\sqrt{x'}}\dd x' .
+\end{equation}
+Here $D_{*,j}$ is~\eqref{eq:all-D} for $\mu_j$. The singular factor is integrable at $x'=0$. Summation requires an estimate for the vector of these integrals.
+
+\section{The inverse on finite angular subspaces}\label{sec:clusters}
+
+\subsection{Weighted Green representation and angular projection}\label{sec:weight-id}
+
+Write $\eta=\Im\zeta$ and set
+\begin{equation}\label{eq:weight}
+ \mathcal W_\eta(y)=(M+e^y)e^{-\eta h_*(y)},\qquad
+ q_0=\FF^2-\tfrac14-M^2\zeta^2+2Mm\zeta,\qquad
+ \mathscr L_\xi=\partial_y^2+q_0-\xi .
+\end{equation}
+Thus $\mathcal W_\eta |B_m|=r\sqrt x$. Write $L^2_\eta$ for the space with norm $\|\mathcal W_\eta u\|_{L^2(\der y)}$, allowing values in $\mathfrak h$. A pair $(\zeta,\xi)$ is called regular if $\eta\ge0$, $\zeta\kappa\ne0$ and the denominator in~\eqref{eq:kernel} is nonzero at $\nu=\xi$. Define
+\begin{equation}\label{eq:radial-inverse}
+ (G_\xi H)(y)=\int_{\mathbb R}\mathcal G_{\zeta,\xi}(y,z)H(z)\dd z .
+\end{equation}
+
+\begin{lemma}\label{lem:weighted-match}
+Let $\eta>0$, let $H\in L^2_\eta$ be continuous and suppose $(\zeta,\xi)$ is regular. If $u\in C^2\cap L^2_\eta$ solves $\mathscr L_\xi u=H$, then $u=G_\xi H$. For fixed $H,y$, the integral $G_\xi H(y)$ is holomorphic in $\xi$ on each disk of regular parameters.
+\end{lemma}
+\begin{proof}
+At the end belonging to $w=w_H^\circ$ or $w_I^\circ$, respectively, the asymptotics in Section~\ref{sec:volterra} give
+\[
+ \mathcal W_\eta |w|+\frac{|w|}{\mathcal W_\eta}
+       \le C e^{-|y|/2},\qquad
+ \frac{|w'|}{\mathcal W_\eta}\longrightarrow0 .
+\]
+Indeed $|w_H^\circ|\sim\sqrt x\,e^{\eta h_*}$ at the horizon, whereas $|w_I^\circ|\sim x^{-1/2-2M\eta}e^{-\eta x}$ at infinity. Differentiation costs at most $C(1+x+x^{-1})$ there. The estimates are locally uniform in $\xi$. At fixed $y$ this bounds $|\mathcal G_{\zeta,\xi}(y,z)|/\mathcal W_\eta(z)$ by $C_y e^{-|z|/2}$. Cauchy--Schwarz gives absolute convergence, and integration of the holomorphic kernel on compact subdisks proves the assertion about $\xi$.
+
+The vector $W_y(w,u)$ has derivative $wH$ integrable at the indicated end, so it has a limit there. To determine the limit put $\rho(t)=t(1-t)$ on $[0,1]$. Integration by parts gives
+\[
+ \int_0^1\rho(t) W_{a+t}(w,u)\dd t
+ =-\int_0^1\big[\rho'(t)w(a+t)+2\rho(t)w'(a+t)\big]u(a+t)\dd t .
+\]
+As $a$ tends to the relevant end, the right side tends to zero by the quotient bounds and $\mathcal W_\eta u\in L^2$. The left side tends to one sixth of the limit. Hence both boundary terms vanish, without a weighted assumption on $u'$. Now
+\[
+ W_y(w_H^\circ,u)=\int_{-\infty}^y w_H^\circ H\dd z,\qquad
+ W_y(w_I^\circ,u)=-\int_y^\infty w_I^\circ H\dd z .
+\]
+Eliminating $u'$ yields~\eqref{eq:radial-inverse}.
+\end{proof}
+
+We apply this representation to one angular circle at a time. Let $\eta>0$ and let $\Gamma$ bound a closed disk of regular parameters on whose boundary the angular resolvent $R_\xi$ exists. Write $Q_\Gamma$ for the contour projection. Suppose $H,u\in L^2_\eta$, $H$ is continuous, $u$ is twice differentiable with $u(y)\in\mathfrak D$ and $u''+(q_0-\Ang)u=H$. Since $R_\xi\Ang=\xi R_\xi-I$ on $\mathfrak D$,
+\[
+ \mathscr L_\xi(R_\xi u)=R_\xi H-u,\qquad
+ R_\xi u=R_\xi G_\xi H-G_\xi u \quad(\xi\in\Gamma).
+\]
+For the second equality, $R_\xi u$ and $R_\xi H-u$ are in $L^2_\eta$ by boundedness of $R_\xi$. The first equality gives continuity of the second derivative of $R_\xi u$. Apply Lemma~\ref{lem:weighted-match} and pass $R_\xi$ through the absolutely convergent radial integral. The term $G_\xi u$ is holomorphic across the disk, so integration gives
+\[
+ (Q_\Gamma u)(y)=\frac1{2\pi\ii}\oint_\Gamma R_\xi(G_\xi H)(y)\dd\xi .
+\]
+
+\subsection{Circles around the finite spectrum}\label{sec:local-circles}
+
+Fix $N$ and a frequency $\zeta$ with $8\|V_\zeta\|<a_N$, $\eta\ge0$ and $\zeta\kappa\ne0$. Put $\Pi=\Pi_N(\zeta)$, $E=\operatorname{ran}\Pi$ and $A=\Ang(\zeta)|_E$. Each eigenvalue of $A$ lies inside the outer circle of~\eqref{eq:proj}, by applying the contour to an eigenvector. Lemma~\ref{lem:upper-half-plane} gives regularity there at every such eigenvalue. We need a local construction which also makes sense at a collision of eigenvalues.
+
+For $|\xi|<a_N^2$ define
+\[
+ K_\xi=\frac1{2\pi\ii}\oint_{|z|=a_N^2}\frac{R_z(\zeta)}{z-\xi}\dd z .
+\]
+The identity $(\xi-\Ang)R_z=I+(\xi-z)R_z$ yields $(\xi-\Ang)K_\xi=I-\Pi$, and the reversed product gives the same identity on $\mathfrak D$. Thus, off the spectrum of $A$,
+\begin{equation}\label{eq:complement}
+ (\xi-\Ang)^{-1}=K_\xi+(\xi-A)^{-1}\Pi .
+\end{equation}
+Choose disjoint closed disks strictly inside the outer circle, one about each distinct eigenvalue, small enough for regularity on each whole disk. Their boundaries $\Gamma_i$ can avoid the free spectrum as well. On them~\eqref{eq:complement} gives the resolvent of Section~\ref{sec:angular-projections}. Indeed the map $I-V_\zeta R_\xi^0$ is then invertible, with inverse $I+V_\zeta(\xi-\Ang)^{-1}$.
+
+Let $Q_i$ be the corresponding inner projections. The resolvent identity gives $Q_i\Pi=\Pi Q_i=Q_i$ and $Q_iQ_j=0$ for $i\ne j$. Thus $\Pi-\sum_i Q_i$ has range in $E\cap\bigcap_i\ker Q_i$. This intersection is $A$-invariant by commutation. If nonzero, it contains an eigenvector of $A$. Its eigenvalue lies inside one of the circles, so the associated $Q_i$ fixes that eigenvector by the scalar Cauchy formula, a contradiction. This proves $\sum_i Q_i=\Pi$.
+
+The same circles work for all nearby frequencies in the closed upper half-plane. Invertibility on the circles and nonvanishing of the Wronskian on the disks persist by compactness. The inner projections still have disjoint products and are subordinate to the outer one by the resolvent identity. The difference between the outer projection and their sum is therefore idempotent. Its norm is less than one by continuity, so it is zero.
+
+\subsection{A projected solution and independence of the circles}\label{sec:projection-response}
+
+For a continuous compactly supported $H:\mathbb R\to\mathfrak h$ and $\eta>0$ form
+\begin{equation}\label{eq:cluster-response}
+ U_{N,m}[H](\zeta,y)=\sum_i\frac1{2\pi\ii}
+      \oint_{\Gamma_i}R_\xi(\zeta)(G_\xi H)(y)\dd\xi .
+\end{equation}
+Each summand belongs to $\operatorname{ran}Q_i$. Indeed, enlarge $\Gamma_i$ slightly to a circle $\Gamma_i'$ across a resolvent annulus, leaving $Q_i$ unchanged. For $\xi\in\Gamma_i$ the resolvent identity gives
+\[
+ (I-Q_i)R_\xi=\frac1{2\pi\ii}\oint_{\Gamma_i'}\frac{R_z}{z-\xi}\dd z .
+\]
+The right side is holomorphic inside $\Gamma_i'$. Multiplying by $(G_\xi H)(y)$ and integrating over $\Gamma_i$ gives zero. Thus $\Pi_N$ fixes the sum since $Q_jQ_i=0$ for $j\ne i$.
+
+Splitting~\eqref{eq:radial-inverse} at $y$, the endpoint terms cancel in the first derivative and give $H(y)$ in the second. These derivatives are jointly continuous in $(\xi,y)$ along the circles. Since $\Ang R_\xi=\xi R_\xi-I$,
+\[
+ (\partial_y^2+q_0-\Ang)R_\xi G_\xi H
+      =R_\xi H+G_\xi H .
+\]
+The second term integrates to zero. Outside the support of $H$ at either end, $G_\xi H$ is the corresponding boundary solution times a vector bounded uniformly on the circles. The weighted tail bounds in Lemma~\ref{lem:weighted-match} therefore give
+\begin{equation}\label{eq:finite-equation}
+ (\partial_y^2+q_0-\Ang)U_{N,m}[H]=\Pi_N H,\qquad U_{N,m}[H]\in L^2_\eta .
+\end{equation}
+Let two families of circles with the same total projection $P$ give responses $u$ and $v$. Both are fixed by $P$ and solve~\eqref{eq:finite-equation} with the same continuous, compactly supported source $PH$. For every circle $\Gamma$ of the second family apply the contour identity of Section~\ref{sec:weight-id} to both solutions with source $PH$. Their projections $Q_\Gamma u$ and $Q_\Gamma v$ are equal. Summing over this family gives $u=Pu=Pv=v$. In particular the responses agree on overlaps of frequency neighborhoods.
+
+\subsection{Removal of the horizon cutoff}\label{sec:horizon-cut}
+
+For $H=h_m(\zeta,\cdot)$ use the continuous cutoffs
+\[
+ H_n(y)=\min\{1,\max\{0,y+n\}\}\,H(y).
+\]
+Their supports are contained in $[-n,\log R_*]$. Since $\mathcal W_\eta\|H\|\le C_F r\sqrt{x}\,\mathbf1_{\{x\le R_*\}}$ on bounded frequency sets, $H_n\to H$ in $L^2_\eta$. There is also a locally uniform limit in~\eqref{eq:cluster-response}. Indeed, for $y$ in a compact interval, $z$ sufficiently negative and $\xi$ on any of the fixed circles,
+\[
+ |\mathcal G_{\zeta,\xi}(y,z)|\le C e^{z/2+\eta h_*(z)},\qquad
+ \|H(z)\|\le C_F e^{z/2+\eta h_*(z)} .
+\]
+The constants are uniform in a sufficiently small closed upper half-neighborhood of any noncritical real frequency and on compact subsets of the open construction. This follows from the uniform horizon expansion, the positive lower bound on the denominator and compactness at the observation point. Since $h_*(z)<0$ for $z<0$, the product is bounded by $C_F e^z$. The same bound works after applying $\Ang$ to the contour expression by the graph identity above.
+
+It follows that $U_{N,m}=U_{N,m}[h_m]$ is well defined, is holomorphic in $\zeta$ for $\eta>0$ and $8\|V_\zeta\|<a_N$, and extends continuously in the graph norm to each admissible real $\omega$ with $\omega\kappa\ne0$. Continuity here is joint with $y$ on compact intervals. Overlap agreement on the edge follows by continuity from above.
+
+At a real frequency the restriction is self-adjoint and its eigenvalues are simple. Let $I_N(\omega)$ index the normalized eigenvectors $e_j$ inside the outer circle, using one choice per eigenspace. Applying the scalar Cauchy formula on each small disk gives
+\begin{equation}\label{eq:real-modes}
+ U_{N,m}(\omega,y)=\sum_{j\in I_N(\omega)} a_j(\omega,y)e_j,\qquad
+ \Pi_N(\omega) U_{N',m}(\omega,y)=U_{N,m}(\omega,y)\quad(N'\ge N),
+\end{equation}
+where $a_j$ is exactly~\eqref{eq:real-coeff}. The projections are orthogonal here, since $R_\xi(\omega)^*=R_{\overline\xi}(\omega)$. Formula~\eqref{eq:real-modes} is unchanged if one changes the phases of the eigenvectors.
+
+\section{Identification with the Cauchy evolution}\label{sec:identify}
+
+\subsection{The transformed equation on the positive imaginary axis}\label{sec:axis}
+
+For $\Im\zeta$ sufficiently large define
+\begin{equation}\label{eq:laplace}
+ U^L(\zeta,y)=B_m(\zeta,y)\mathcal P_m
+     \int_{\mathbb R}e^{\ii\zeta\tau}\widehat\Psi_m(\tau,M+e^y,\cdot)\dd\tau .
+\end{equation}
+Let $\gamma$ be a common growth rate in Lemma~\ref{lem:exp} and set $\sigma=\gamma+128+1$. For $\eta=\Im\zeta>\sigma$ the integral converges in $C[0,\pi]$ and depends holomorphically on $\zeta$. On compact subsets the differentiated integrand is dominated by an integrable exponential times $1+|\tau|$. If $p(\zeta,r)$ denotes the angular coefficient vector before multiplication by $B_m$, then
+\begin{equation}\label{eq:radial-measure}
+ \int_{\mathbb R}\mathcal W_\eta^2\|U^L\|^2\dd y
+   =\int_M^\infty r^2\|p(\zeta,r)\|^2\dd r<\infty .
+\end{equation}
+In fact the integrand vanishes unless $\tau\ge0$ and $r\le R_0+128\tau$, by Proposition~\ref{prop:finite}. On this support $e^{-(\eta-\gamma)\tau}\le e^{R_0-r}e^{-\tau}$. The norm of the azimuthal coefficient is bounded by the supremum on its circle. Integration in time therefore gives $\|p(\zeta,r)\|\le C_F e^{-r}$ uniformly in $m$. The identity follows from $\mathcal W_\eta |B_m|=r\sqrt x$ and $\dd r=x\dd y$.
+
+We first derive the equation for $\zeta=\ii s$. Denote by $[u]_s$ the time integral with weight $e^{-s\tau}$. On the open spatial chart the spatial derivatives in~\eqref{eq:regular} pass under this integral by Lemma~\ref{lem:exp}. To treat the time derivatives put
+\[
+ L_{\rm sp}=\Delta R^2+2xR+2M R\Phi+\Delta_{\sph},\qquad
+ p_T=-A T\Psi+4MrR\Psi+2M\Psi .
+\]
+We have $T p_T=J-L_{\rm sp}\Psi$ and $p_T=0$ for $\tau\le0$. Fix $s_0>\sigma$. The right side has a finite absolute moment at $s_0$. Therefore for $\tau\ge0$
+\[
+ |p_T(\tau)|\le e^{s_0\tau}\int_0^\infty e^{-s_0t}|T p_T(t)|\dd t .
+\]
+For $s>s_0$ this gives integrability of $e^{-s\tau}p_T$ and, from the definition of $p_T$ and $A>0$, of $e^{-s\tau}T\Psi$. The integrals of the derivatives of $e^{-s\tau}\Psi$ and $e^{-s\tau}p_T$ vanish. Hence $[T\Psi]_s=s[\Psi]_s$ and $[T p_T]_s=s[p_T]_s$, whence
+\[
+ (-As^2+4Mrs R+2Ms+L_{\rm sp})[\Psi]_s=[J]_s .
+\]
+
+Fubini identifies the transform of the $m$th coefficient with the coefficient of the transform. Periodic integration by parts sends $\Phi$ to $\ii m$. In the resulting polar equation, the polar function and its first derivative are continuous up to the endpoints. Its image under ${\Ang_{\rm sph}}$ belongs to $\mathcal H$ by solving the equation for this term, since all the other terms are continuous there. The boundary identity of Section~\ref{sec:polar} gives membership in $\mathfrak D$. Radial differentiation up to order two is valid in $\mathcal H$ by the same spatial bounds. The change of dependent variable~\eqref{eq:factor} now gives the strong equation
+\begin{equation}\label{eq:strong}
+ U^L(\ii s,y)\in\mathfrak D,\qquad
+ (\partial_y^2+q_0-\Ang(\ii s))U^L(\ii s,y)=h_m(\ii s,y).
+\end{equation}
+
+\subsection{From the imaginary axis to a high horizontal line}\label{sec:match-high}
+
+\begin{proposition}\label{prop:matching}
+For each fixed $m$ and $D_0<\infty$, for all sufficiently large $N$ and all $\zeta$ with $|\zeta|<D_0$ and $\Im\zeta>\sigma$,
+\begin{equation}\label{eq:matching}
+ U_{N,m}(\zeta,y)=\Pi_N(\zeta) U^L(\zeta,y)\qquad(y\in\mathbb R).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\zeta=\ii s$ with $s>s_0$ and take $N$ admissible. By~\eqref{eq:radial-measure} and Section~\ref{sec:horizon-cut}, $U^L,h_m\in L^2_s$. Apply the contour identity of Section~\ref{sec:weight-id} to~\eqref{eq:strong} with source $h_m$. Summing over the circles of Section~\ref{sec:local-circles} gives $\Pi_N U^L=U_{N,m}$ by~\eqref{eq:cluster-response}, even when the source reaches the horizon.
+
+Choose a disk centered at zero of radius greater than both $D_0$ and $s_0+1$. Take $N$ large enough for~\eqref{eq:proj} throughout the disk. Its intersection with $\eta>\sigma$ is convex and contains an open segment of the imaginary axis where equality holds. For each $y$, holomorphy and the identity theorem give~\eqref{eq:matching} on the intersection.
+\end{proof}
+
+\subsection{A current estimate in a horizontal strip}\label{sec:strip-estimate}
+
+For $\zeta=\omega+\ii\eta$, $\eta>0$, $\omega\ne0$ and $2|m|\le M|\omega|$, put $\epsilon=\operatorname{sgn}\omega$. For $v\in\mathfrak D$ one has
+\begin{equation}\label{eq:current-strip}
+ \epsilon\Im\langle v,(q_0-\Ang)v\rangle
+       \ge \tfrac12\eta|\omega|D^2\|v\|^2 .
+\end{equation}
+Indeed $\Im q_0=2\eta[\omega(D^2-M^2)-Mm(D/x-1)]$ and $\langle v,{\Ang_{\rm sph}}v\rangle$ is real. The contribution from $-V_\zeta$ is nonnegative after multiplication by $\epsilon$, since $C_m$ is positive. Now $D\ge2M$ and $0\le M(D/x-1)\le D^2/(2M)$ give~\eqref{eq:current-strip}.
+
+First take $U=U_{N,m}[H_n]$. Put $c=\eta|\omega|/2$, $f=D\|U\|$, $g=\|\Pi_N H_n\|/D$ and $j=\epsilon\Im\langle U,U'\rangle$. Differentiating $j$ and using~\eqref{eq:finite-equation} and~\eqref{eq:current-strip} gives $cf^2\le fg-j'$. Since $(cf-g)^2\ge0$, we have $c^2f^2\le g^2-2cj'$. For the compact source $H_n$, the endpoint exponentials give $U,U'\to0$ at both ends. Integrating over $[-l,l]$ and letting $l\to\infty$ thus proves $f\in L^2$ and
+\[
+ \tfrac12\eta|\omega|\,\|D U_{N,m}[H_n]\|_2
+       \le\|\Pi_N H_n/D\|_2\le 2\|h_m/D\|_2 .
+\]
+Fatou's lemma gives the same estimate for $U_{N,m}$. Finally, for $0\le\eta\le H_0$ and all integers $p,q\ge0$,
+\[
+ \|h_m/D\|_2\le C_{F,H_0,p,q}(1+|\omega|)^{-p}d_m^{-q}.
+\]
+To see this, integrate by parts in time and azimuth for $J$ on its compact cylinder, using all derivative orders up to $p,q$. The time cutoff is flat at the endpoints and the azimuth is periodic. On $x\le R_*$, $e^{\eta h_*}$ is uniformly bounded, and the remaining squared radial integral is controlled by $\int_0^{R_*}D^{-2}\dd x$. These smoothness constants will disappear from the final norm estimate.
+
+Given a continuous compactly supported $\psi:\mathbb R\to\mathfrak h$, define
+\begin{equation}\label{eq:pair}
+ Z_{N,m}(\zeta)=\int_{\mathbb R}e^{-y/2}\langle\psi(y),U_{N,m}(\zeta,y)\rangle\dd y .
+\end{equation}
+This is holomorphic in the admissible open region by local uniform convergence. Cauchy--Schwarz with $e^{-y/2}\psi/D$ gives, for the high frequencies of~\eqref{eq:current-strip} and $0<\eta\le H_0$,
+\begin{equation}\label{eq:strip}
+ \eta|\omega|\int_{\mathbb R}e^{-y/2}
+       |\langle\psi(y),U_{N,m}(\zeta,y)\rangle|\dd y
+ \le\frac{C_{F,H_0,p,q,\psi}}{(1+|\omega|)^p d_m^q}.
+\end{equation}
+
+\subsection{Fourier inversion above the real axis}\label{sec:high-inversion}
+
+For a spectral representation with compactly supported data away from the horizon, see~\cite{fksy-propagator}. Let $Z^L$ denote~\eqref{eq:pair} with $U^L$ in place of $U_{N,m}$. At time $d\in\mathbb R$ in the shifted coordinates define
+\begin{equation}\label{eq:signal}
+ X_m(d)=\int_{\mathbb R} e^{-\ii mM/x}
+      \big\langle\psi(y),\mathcal P_m\widehat\Psi_m(d+h_*(y),M+x,\cdot)\big\rangle\dd y .
+\end{equation}
+The shift is bounded on the support of $\psi$. Thus $X_m$ is continuous, vanishes for sufficiently negative $d$, and $e^{-Hd}X_m(d)$ is integrable for $H>\sigma$. By Fubini and $\tau=d+h_*(y)$,
+\[
+ \int_{\mathbb R} e^{\ii\zeta d}X_m(d)\dd d=Z^L(\zeta),\qquad \Im\zeta=H .
+\]
+
+For each $T_0\to\infty$ choose an integer $N=N(T_0)\to\infty$ so that
+\begin{equation}\label{eq:rectangle}
+ 8\|V_\zeta\|<a_N\qquad
+ \big(|\Re\zeta|\le T_0+1,\ 0\le\Im\zeta\le\max\{H,1\}\big).
+\end{equation}
+On every fixed compact segment of the upper line, Proposition~\ref{prop:matching} and Lemma~\ref{lem:proj} give pointwise convergence $Z_{N,m}\to Z^L$ and a uniform bound by twice the integral with $\|\psi\|\|U^L\|$ in the pairing. On its two tails,~\eqref{eq:strip} with $p=2$ gives an integrable majorant for the terms restricted to $|\omega|\le T_0$. It follows that $Z^L$ is integrable along this line. Fourier inversion for the continuous integrable function $e^{-Hd}X_m(d)$, followed by dominated convergence, gives
+\begin{equation}\label{eq:upper-inverse}
+ X_m(d)=\lim_{T_0\to\infty}\frac1{2\pi}
+  \int_{-T_0}^{T_0} e^{-\ii d(\omega+\ii H)}Z_{N(T_0),m}(\omega+\ii H)\dd\omega .
+\end{equation}
+Cauchy's theorem on the rectangle and~\eqref{eq:strip} show that any fixed height $0<a\le H$ may replace $H$ in the integral. Moving to a height depending on $T_0$ and tending to zero requires a separate estimate, since~\eqref{eq:strip} loses a factor $1/\eta$.
+
+\section{The full angular limit on the real axis}\label{sec:real-limit}
+
+\subsection{Two powers of a shifted angular operator}\label{sec:qualitative}
+
+Put $c_m=m/(2M)$, so that $\kappa=2M^2(\omega-c_m)$ on the real axis. For now $\omega\notin\{0,c_m\}$. We use the following shift to justify the inversion. The estimate in terms of the low-order data will be derived separately.
+\[
+ \beta=1+M^2\omega^2+2M|m\omega|,\quad
+ \mathcal B=\beta+\Ang(\omega),\quad
+ \rho_j=\beta+\nu_j,\quad p_\omega=1+|\omega|.
+\]
+Then $\rho_j\ge 1+\lambda_j\ge1$, $\mu_j\le\sqrt{\rho_j}$, and
+\begin{equation}\label{eq:log-qual}
+ D_{*,j}^2\le4\rho_j(L_m^*)^2 .
+\end{equation}
+Indeed $1+\mu_j t\le\sqrt{\rho_j}(1+t)$ for $t\ge0$ and $\log\sqrt{\rho_j}\le\sqrt{\rho_j}$. For every nonnegative integer $p$,
+\begin{equation}\label{eq:source-qual}
+ h_m(\omega,y)\in\operatorname{Dom}\mathcal B^2,\qquad
+ \int_{\mathbb R}\|\mathcal B^2h_m(\omega,y)\|\dd y
+ \le C_{F,p}\,p_\omega^{-p} d_m^{-p}.
+\end{equation}
+To prove this, take any smooth field $V$ supported in the source cylinder. The angular identities of Section~\ref{sec:polar} give
+\[
+ \mathcal B\mathcal T_m V=(\beta-1)\mathcal T_m V
+   +\mathcal T_m((1-\Delta_{\sph})V)-M^2\omega^2\mathcal T_m(\cos^2\theta\,V).
+\]
+Each of the three fields on the right is smooth with the same support bound. Apply the identity a second time to each term in its displayed order, keeping derivatives of $\cos^2\theta$ when present. Integration by parts in $\tau,\az$ gives arbitrary joint inverse powers of $p_\omega,d_m$, uniformly in $x$. These absorb the polynomial factors. Multiplication by $B_m$ leaves the integrable radial factor $e^{y/2}\mathbf1_{\{y\le\log R_*\}}$. This also establishes both domain assertions needed to pair the angular operator twice.
+
+\subsection{Convergence in the graph norm}\label{sec:graph-limit}
+
+Set $V_{N,m}=\mathcal B U_{N,m}$ on the real axis. By orthogonality $\|U_{N,m}\|\le\|V_{N,m}\|$. Apply the triangle inequality for the norm of a vector integral to~\eqref{eq:real-modes}, and use~\eqref{eq:green-all} and~\eqref{eq:log-qual}. With $B(y)=|\omega|x+|\kappa|/x$ this gives
+\begin{align}
+ (1+\sqrt{B(y)})\|V_{N,m}(y)\|
+ &\le C(L_m^*)^2\int_{\mathbb R}
+ \left(\sum_{j\in I_N}\rho_j^4|\langle e_j,h_m(\omega,z)\rangle|^2\right)^{1/2}\dd z \notag\\
+ &\le C(L_m^*)^2\int_{\mathbb R}\|\mathcal B^2 h_m(\omega,z)\|\dd z .
+ \label{eq:real-graph}
+\end{align}
+The last step uses symmetry twice and Bessel's inequality. In particular the constants are independent of the rank. Also
+\[
+ \|(1+{\Ang_{\rm sph}})U_{N,m}\|\le\|V_{N,m}\|+(\beta-1+M^2\omega^2)\|U_{N,m}\|
+       \le(\beta+M^2\omega^2)\|V_{N,m}\| .
+\]
+
+For fixed $y$, $U_{N,m}$ and, by commutation, $V_{N,m}$ are compatible under the nested orthogonal projections. Thus for either sequence $v_N$ and $N'\ge N$,
+\[
+ \|v_{N'}-v_N\|^2=\|v_{N'}\|^2-\|v_N\|^2 .
+\]
+Both sequences converge in $\mathfrak h$ since their squared norms increase and are bounded. Denote the limits by $U_m(\omega,y),V_m(\omega,y)$. Closedness of $\Ang_{\rm sph}$ and boundedness of $V_\omega$ give $U_m\in\mathfrak D$, $\mathcal B U_m=V_m$ and graph convergence of $U_{N,m}$. Set the profiles to zero at $\omega=0,c_m$, which does not affect integration.
+
+Define the polar functions
+\begin{equation}\label{eq:profile}
+ H_{N,m}(\omega,y)=B_m(\omega,y)^{-1}\mathcal O_m U_{N,m}(\omega,y),\qquad
+ H_m(\omega,y)=B_m(\omega,y)^{-1}\mathcal O_m U_m(\omega,y).
+\end{equation}
+By~\eqref{eq:graph}, $H_{N,m}\to H_m$ in $C[0,\pi]$ at each $y$. To prove continuity in $y$, take $v=U_m,V_m$ and $a\in\mathfrak h$. The pairings $\langle a,v_N(y)\rangle$ converge uniformly to $\langle a,v(y)\rangle$, with error at most $\|(I-\Pi_N)a\|\sup_y\|v(y)\|$. Continuity at finite $N$ follows from the Green formulas. Thus $(1+{\Ang_{\rm sph}})U_m$ has continuous coordinates and uniformly bounded norm. The Cauchy--Schwarz tail estimate in~\eqref{eq:graph} gives uniform convergence in $y$ of the series for $\mathcal O_m U_m$. Multiplication by the continuous factor $B_m^{-1}$ proves continuity of $H_m$.
+
+Using $\beta+M^2\omega^2\lesssim p_\omega^2 d_m^2$ in the graph bound and $p=5,4$ in~\eqref{eq:source-qual} gives, first for admissible $H=H_{N,m}$ and then by uniform polar convergence for $H=H_m$,
+\begin{align}
+ r\|H(\omega,y)\|_\infty
+ &\le C_F J_m^*(\omega)(L_m^*)^2 p_\omega^{-3}d_m^{-3},\label{eq:closed-qual}\\
+ r\|H(\omega,y)\|_\infty
+ &\le C_F(1+M/\delta)|\omega|^{-1/2}(L_m^*)^2 p_\omega^{-2}d_m^{-2}
+ \qquad(x\ge\delta>0).\label{eq:exterior-qual}
+\end{align}
+For the first inequality use Section~\ref{sec:physical-weight}. For the second use $r/\sqrt x\le(1+M/\delta)\sqrt x$ and $|\omega|x\le B(y)$.
+
+\subsection{An integrable majorant for the spatial pairing}\label{sec:pair-limit}
+
+Extend the real boundary value $Z_{N,m}^0$ of~\eqref{eq:pair} by zero at thresholds and inadmissible cutoffs. Continuity on the remaining open set gives measurability. Put
+\[
+ Z_m(\omega)=\int_{\mathbb R}e^{-y/2}\langle\psi(y),U_m(\omega,y)\rangle\dd y .
+\]
+At each noncritical frequency, all large $N$ are admissible and~\eqref{eq:real-graph} gives an integrable majorant on the support of $\psi$. Thus $Z_{N,m}^0\to Z_m$ by dominated convergence. Both sides vanish at the thresholds. Elsewhere the same bound and~\eqref{eq:source-qual} yield, for every $p$,
+\begin{equation}\label{eq:real-pair}
+ |Z_{N,m}^0(\omega)|+|Z_m(\omega)|
+        \le C_{F,p,\psi}(L_m^*)^2 p_\omega^{-p}d_m^{-p}.
+\end{equation}
+
+We record a majorant used also in the quantitative argument. Define
+\begin{equation}\label{eq:kernel-profile}
+ K(s)=\begin{cases}
+ |s|^{-3/4},&0<|s|\le1,\\
+ |s|^{-5/4},&|s|>1,\\
+ 0,&s=0 .
+ \end{cases}
+\end{equation}
+Then $K\in L^1(\mathbb R)$. Put $u=\min\{|\omega|,|\omega-c_m|\}>0$. Since $L_m^*\le 1+\log(1+C_M/u)$,
+\begin{equation}\label{eq:density}
+ \frac{|\omega|^{-1/2}(L_m^*)^2}{1+|\omega|}
+       \le C_M\big[K(\omega)+K(\omega-c_m)\big].
+\end{equation}
+For $u\le1$ the squared logarithmic factor is at most $C_M u^{-1/4}$. For $u\ge1$ use $u^{-3/2}\le u^{-5/4}$. Taking $p=3$ in~\eqref{eq:real-pair} bounds both $|Z_{N,m}^0|$ and $|Z_m|$ by $C_{F,\psi}|\omega|^{-1/2}(L_m^*)^2p_\omega^{-2}d_m^{-2}$. By~\eqref{eq:density} this majorant has integral at most $C_{F,\psi}d_m^{-2}$, since translations preserve the integral of $K$. Twice the majorant bounds the error independently of $N$. Dominated convergence first in $\omega$ and then in $m$ yields
+\begin{equation}\label{eq:pair-L1}
+ \sum_{m\in\mathbb Z}\|Z_{N,m}^0-Z_m\|_{L^1(\der\omega)}\longrightarrow0,\qquad
+ \sum_m\int_{\mathbb R}|Z_m(\omega)|\dd\omega<\infty .
+\end{equation}
+This argument also covers coincident thresholds.
+
+\section{Passage to the real axis}\label{sec:boundary}
+
+\subsection{Uniform control of the vertical sides}\label{sec:vertical}
+
+For the rest of the contour argument fix $m,\psi,d,H$ as in Section~\ref{sec:high-inversion}. Use $Z_{N,m}$ also for its continuous extension at noncritical points of the real diameter. We claim that when $|u|\ge 2+2|m|/M$ and the cutoff is admissible throughout the unit upper half-disk about $u$ and the segment from $u$ to $u+\ii H$,
+\begin{equation}\label{eq:vertical}
+ \sup_{0\le\eta\le H}|Z_{N,m}(u+\ii\eta)|
+      \le C_{F,H,\psi}|u|^{-2}d_m^{-2}.
+\end{equation}
+In fact, for $|\omega-u|\le1$ we have $|\omega|\ge1$, $M|\omega|\ge2|m|$ and $1+|\omega|\ge|u|$. Also $|\kappa|\ge M^2|\omega|$ on this real interval. For $f(z)=Z_{N,m}(u+z)$ and $A_*=C_{F,H,\psi}|u|^{-2}d_m^{-2}$,~\eqref{eq:real-pair} gives $|f|\le A_*$ on the diameter. Equation~\eqref{eq:strip} gives $\Im z\,|f(z)|\le A_*$ on the semicircle. There $|1-z^2|=2\Im z$. The maximum modulus principle applied to $(1-z^2)f(z)$ gives $|f|\le4A_*$ for $|z|\le1/2$ in the upper half-disk. For $\eta\ge1/2$ use~\eqref{eq:strip} directly. This proves~\eqref{eq:vertical}.
+
+For the choices in~\eqref{eq:rectangle} both vertical integrals, including the factor $e^{-\ii d\zeta}$, are thus bounded by $C_{F,H,\psi} H e^{H|d|} T_0^{-2}d_m^{-2}$. Cauchy's theorem shows that~\eqref{eq:upper-inverse} remains valid with $H$ replaced on the right by any $a(T_0)\in(0,H]$. No lower bound uniform in $T_0$ is needed.
+
+\subsection{Polynomial growth near a critical frequency}\label{sec:threshold-poly}
+
+Fix the cutoff $N$ for this step. For an admissible $c\in\{0,c_m\}$ there exist $R\in(0,1]$, an integer $n\ge0$ and a constant $C$ such that
+\begin{equation}\label{eq:threshold-poly}
+ |Z_{N,m}(c+z)|\le C |z|^{-n}
+       \qquad (0<|z|\le R,\ \Im z\ge0) .
+\end{equation}
+The constants here may depend on $N$. We first prove the estimate for $\Im z>0$.
+
+\proofstep{Angular reduction}
+At $c$ the angular operator is self-adjoint, and its finite spectrum inside the outer circle is simple. The resolvent argument of Section~\ref{sec:local-circles}, applied only to the angular operator, gives disjoint small circles whose projections $Q_j(\zeta)$ still sum to $\Pi_N$ near $c$. They have rank one, since each is within norm distance less than one of its value at $c$. Their norms and the enclosed eigenvalues $\nu_j(\zeta)$ are bounded. For each $\zeta=c+z$ in the open upper half-disk one may shrink the circles around the current eigenvalues to disks of regular parameters. The new projection is subordinate to $Q_j$ and fixes a nonzero eigenvector in its range. The two projections thus have the same range and commute, hence coincide. Since $Q_jR_\xi=(\xi-\nu_j(\zeta))^{-1}Q_j$, the Cauchy formula and the independence proved in Section~\ref{sec:projection-response} give
+\[
+ U_{N,m}(\zeta,y)=\sum_j Q_j(\zeta)(G_{\nu_j(\zeta)} h_m)(y).
+\]
+No radial boundary solution at $\zeta=c$ is used in this argument.
+
+\proofstep{Radial propagation over a logarithmic interval}
+Choose $B_0\ge0$ with $\operatorname{supp}\psi\subset[-B_0,B_0]$. Let $t=y$ at infinity and $t=-y$ at the horizon, with respective end frequencies $k=\zeta,\kappa$ and opposite frequencies $k'=\kappa,\zeta$. The parameters $k,k',b,\lambda$ are bounded here. Choose $D_1$ above the uniform lower cutoff on $|k|e^t$ in Section~\ref{sec:volterra} and large enough that $t_k=\log(D_1/|k|)\ge B_0$. The boundary solution $w$ at this end has $|w(t_k)|+|\partial_t w(t_k)|\le C$. Indeed the leading modulus is $e^{-t/2-\Im k\,e^t-\Im b\,t}$, and the derivative costs at most a constant times $1+|k|e^t$ there. For $t\ge t_k$ the value stays bounded. On $[-B_0,t_k]$ the coefficient
+\[
+ (ke^t+b+k'e^{-t})^2-\lambda-\tfrac14
+\]
+is bounded independently of $k$ since $|k|e^t\le D_1$ and $e^{-t}\le e^{B_0}$. The first-order system and Gronwall's inequality bound the state by $C\exp(n_0(t_k+B_0))$ for a fixed integer $n_0$. Thus $|w(t)|\le C|k|^{-n_0}$ whenever $t\ge-B_0$.
+
+For $|y|\le B_0$ and every integration point $s$, $-\min(y,s)$ and $\max(y,s)$ are both at least $-B_0$. Apply the two bounds to~\eqref{eq:kernel} and use~\eqref{eq:scalar-ray-lower} for the actual angular eigenvalues. This gives
+\[
+ |\mathcal G_{\zeta,\nu_j(\zeta)}(y,s)|\le
+        C (|\zeta|\,|\kappa|)^{-n_0-1/2}.
+\]
+The $L^1(\der s)$ norm of the source is uniformly bounded by~\eqref{eq:h}. If the two centers are distinct take $R\le |c_m|/2$. Then $|c+z|$ and $|c+z-c_m|$ are both at least $|z|$, also when the centers coincide. Hence $|\zeta\kappa|\ge M^2|z|^2$. Integrating first in $s$ and then against $\psi$ gives $C|z|^{-(2n_0+1)}$ in the open upper half-disk. Since $R\le1$, we may use $n=2n_0+2$ in~\eqref{eq:threshold-poly} to include the real diameter as well.
+
+\subsection{An integrable boundary value at the puncture}\label{sec:threshold-log}
+
+On the punctured diameter,~\eqref{eq:real-pair} and the same lower bound on $|\zeta\kappa|$ give
+\[
+ |Z_{N,m}(c+s)|\le C_R(1+\log(R/|s|))^2 \qquad(0<|s|\le R).
+\]
+Since $1+\log(R/|s|)\le R/|s|$ and $n\ge2$, this proves the remaining boundary case of~\eqref{eq:threshold-poly}. To propagate the logarithmic bound into the half-disk put
+\[
+ l(z)=1+\log R-\log(-\ii z),\qquad g(z)=Z_{N,m}(c+z)/l(z)^2 .
+\]
+Here $-\ii z$ is in the closed right half-plane away from zero. The principal logarithm gives
+\[
+ 1\le 1+\log(R/|z|)=\Re l(z)\le |l(z)|
+      \le (1+\pi)(1+\log(R/|z|)).
+\]
+Thus $g$ is bounded by a common constant on the punctured diameter and the semicircle. The missing point must be treated before applying the maximum modulus principle. For $\varepsilon>0$ consider
+\[
+ g_\varepsilon(z)=g(z)\left(\frac{z}{z+\ii\varepsilon}\right)^{n+1},
+ \qquad g_\varepsilon(0)=0 .
+\]
+In the closed upper half-plane $|z+\ii\varepsilon|\ge\max\{|z|,\varepsilon\}$. Equation~\eqref{eq:threshold-poly} gives continuity at zero, with $|g_\varepsilon(z)|\le C|z|/\varepsilon^{n+1}$. The boundary bound is independent of $\varepsilon$. Apply the maximum modulus principle and then let $\varepsilon\downarrow0$ at each $z\ne0$ to obtain
+\[
+ |Z_{N,m}(c+z)|\le C_{N,R}(1+\log(R/|z|))^2 .
+\]
+For $|s|\le R/2$ and $0<\eta\le R/2$ this gives the integrable majorant $C_{N,R}(1+\log(R/|s|))^2$ almost everywhere for $Z_{N,m}(c+s+\ii\eta)$. At every $s\ne0$ the boundary limit is the real value constructed in Section~\ref{sec:horizon-cut}. Dominated convergence proves local $L^1$ convergence.
+
+Let $I$ be a compact interval containing $0,c_m$. Fix $N$ admissible throughout $I+\ii[0,H_0]$ for some $H_0>0$. Then
+\begin{equation}\label{eq:boundary-L1}
+ \int_I|Z_{N,m}(\omega+\ii\eta)-Z_{N,m}^0(\omega)|\dd\omega
+                      \longrightarrow0\qquad(\eta\downarrow0).
+\end{equation}
+Indeed, use one such interval about each distinct critical point in $I$. The remaining closed set is compact and avoids both thresholds, so the local continuous extensions there provide a uniform bound and convergence.
+
+\subsection{Choice of heights and the inversion identity}\label{sec:real-inversion}
+
+\begin{proposition}\label{prop:inversion}
+The same family $U_m$ of Section~\ref{sec:graph-limit} works for all continuous compactly supported $\mathfrak h$-valued tests $\psi$. For every $m\in\mathbb Z$ and $d\in\mathbb R$,
+\begin{equation}\label{eq:inversion}
+ X_m(d)=\frac1{2\pi}\int_{\mathbb R}e^{-\ii d\omega} Z_m(\omega)\dd\omega .
+\end{equation}
+The spatial integral defining $Z_m$ exists absolutely for each $\omega$, and~\eqref{eq:pair-L1} holds.
+\end{proposition}
+\begin{proof}
+Take $N=N(T_0)$ as in~\eqref{eq:rectangle}. For $T_0\ge |c_m|$ both thresholds belong to the interval. For this particular cutoff apply~\eqref{eq:boundary-L1} on $[-T_0,T_0]$ to choose $0<a(T_0)\le\min\{H,(1+T_0)^{-1}\}$ so that the integral of the difference is at most $(1+T_0)^{-1}$. By Section~\ref{sec:vertical} we can use this height in~\eqref{eq:upper-inverse}. Remove the scalar factor $e^{d a(T_0)}$, which tends to one. With the remaining phase of modulus one the total error in replacing the integral by the real integral in~\eqref{eq:inversion}, before division by $2\pi$, is at most
+\[
+ (1+T_0)^{-1}+\|Z_{N(T_0),m}^0-Z_m\|_1
+              +\int_{|\omega|>T_0}|Z_m(\omega)|\dd\omega .
+\]
+The middle term is bounded by the full sum of errors in~\eqref{eq:pair-L1}. The last term tends to zero by integrability of $Z_m$. Thus all three terms vanish in the limit. The angular limit was chosen before pairing with $\psi$, proving the simultaneous assertion.
+\end{proof}
+
+\section{A quantitative bound for the real profiles}\label{sec:dyadic}
+
+\subsection{A positive shift and the three source norms}\label{sec:moment-estimates}
+
+The profile estimates~\eqref{eq:closed-qual} and~\eqref{eq:exterior-qual} use higher derivatives of the data through~\eqref{eq:source-qual}. We now estimate the same finite sums~\eqref{eq:real-modes} using only $b_m$ from~\eqref{eq:budget}. For real noncritical $\omega$ use the shifted operator and eigenvalues
+\begin{equation}\label{eq:positive-shift}
+ \mathcal B_+=1+(1+M^2)\omega^2+\Ang(\omega),\qquad
+ P_j=1+(1+M^2)\omega^2+\nu_j,\qquad Q=\sqrt{1+m^2+\omega^2}.
+\end{equation}
+Thus $\mathcal B_+=\mathcal B+(\omega^2-2M|m\omega|)I$. The eigenvectors are unchanged. Since $\nu_j+M^2\omega^2=E_{S_j}+M^2\omega^2 S_{0,j}\ge m^2$, one has $P_j\ge Q^2$. Put $u(x)=\mathcal T_m J(\omega,x)$. For $x>0$ define $v(x)=\mathcal B_+ u(x)$. It extends continuously to $x=0$ by the identity
+\begin{equation}\label{eq:moment-id}
+ v=\mathcal T_m((1-\Delta_{\sph})J)
+       -(1+M^2)\mathcal T_m(T^2J)+M^2 C_m\mathcal T_m(T^2J).
+\end{equation}
+Indeed the angular identity of Section~\ref{sec:qualitative} identifies ${\Ang_{\rm sph}}$ and $C_m$ on the moments, while integration by parts twice gives $\mathcal T_m(T^2J)=-\omega^2 u$ with no boundary terms.
+
+For each $V=RJ,T^2J,(1-\Delta_{\sph})J$, Cauchy--Schwarz in time and unitarity of $\mathcal P_m$ yield $\|\mathcal T_m V\|_{L^2_x\mathfrak h}\le\sqrt2\,\|\widehat V_m\|_2$. We have $u(R_*)=0$ and $u'=\mathcal T_m(RJ)$. Set $q_*=1+2M^2$. From~\eqref{eq:moment-id} and $\|C_m\|\le1$ we obtain
+\[
+ \|v(x)\|^2\le 2\|\mathcal T_m((1-\Delta_{\sph})J)(x)\|^2+
+                      2q_*^2\|\mathcal T_m(T^2J)(x)\|^2 .
+\]
+Integrating $u'$ back from $R_*$ and integrating the squared estimate gives
+\begin{equation}\label{eq:two-moments}
+ \sup_{0\le x\le R_*}\|u(x)\|\le A:=\sqrt{2R_*}\,b_m,\qquad
+ B_1:=\|v\|_{L^2([0,R_*],\mathfrak h)}\le 2\sqrt{1+q_*^2}\,b_m .
+\end{equation}
+Writing $K_M=2(1+M)$, we thus have the uniform bound
+\begin{equation}\label{eq:source-band-budget}
+ 2A+K_M^2\sqrt{\log R_*+4\log K_M+4}\,B_1\le C_{M,R_*} b_m .
+\end{equation}
+Only the first term uses a radial derivative. The second is controlled without differentiating the frequency-dependent eigenbasis.
+
+\subsection{One dyadic band}\label{sec:one-band}
+
+For each integer $n\ge0$ collect the indices of $I_N(\omega)$ in the band
+\[
+ I(n)=\{j\in I_N:L\le\sqrt{P_j}<2L\},\quad
+ L=2^n,\quad L_b=K_M L .
+\]
+For a nonempty band, $|m|,|\omega|<2L$ and $M|\omega|\le L_b$. The upper bound $\nu_j\le P_j$ and lower bound $\nu_j\ge-M^2\omega^2$ give $|\nu_j|\le L_b^2$. Thus $\mu_j\le3L_b$ by the formula for $\lambda_j$, and
+\[
+ D_{*,j}^2\le4(1+\log(2L_b))^2(L_m^*)^2 .
+\]
+For this last inequality use $1+3L_b t\le 3L_b(1+t)$ and $1+\log(3L_b)\le 2(1+\log(2L_b))$.
+
+Write $f_n(x)^2=\sum_{j\in I(n)}|\langle e_j,u(x)\rangle|^2$. By~\eqref{eq:two-moments} and Bessel's inequality, $f_n\le A$ and
+\[
+ \int_0^{R_*} f_n^2\dd x
+ \le L^{-4}\int_0^{R_*}\sum_{j\in I(n)}|\langle e_j,v(x)\rangle|^2\dd x
+ \le L^{-4} B_1^2 .
+\]
+Indeed $P_j\langle e_j,u\rangle=\langle e_j,v\rangle$ for $x>0$. Minkowski's inequality for the finite vector of absolute values followed by a split at $a=L_b^{-4}\le1\le R_*$ gives
+\begin{align}
+ \left[\sum_{j\in I(n)}
+    \left(\int_0^{R_*}\frac{|\langle e_j,u(x)\rangle|}{\sqrt x}\dd x\right)^2\right]^{1/2}
+ &\le\int_0^{R_*}\frac{f_n(x)}{\sqrt x}\dd x \notag\\
+ &\le 2A\sqrt a+\sqrt{\log(R_*/a)}\,L^{-2}B_1 \notag\\
+ &= L_b^{-2}\big(2A+K_M^2\sqrt{\log R_*+4\log L_b}\,B_1\big).
+ \label{eq:split-source}
+\end{align}
+The integral of $x^{-1/2}$ on the first piece is $2\sqrt a$. On the second piece one uses $\int_a^{R_*}x^{-1}\dd x=\log(R_*/a)$. This is where half a power of the logarithm enters.
+
+Let $H^{(n)}$ be the contribution of $I(n)$ to $H_{N,m}$. Apply Lemma~\ref{lem:band} to the sum of the polar eigenfunctions with coefficients $a_j/B_m$. By~\eqref{eq:green-source} and~\eqref{eq:split-source},
+\begin{align}
+ r\|H^{(n)}\|_\infty
+ &\le C J_m^*\sqrt{\frac{\pi^2+8}{d_m}}(L_m^*)^2
+       \frac{(1+\log(2L_b))^2}{L_b}
+       \big(2A+K_M^2\sqrt{\log R_*+4\log L_b}\,B_1\big) \notag\\
+ &\le C b_m J_m^*\sqrt{\frac{\pi^2+8}{d_m}}(L_m^*)^2
+       \,\frac{(1+\log(2L))^{5/2}}{L} .
+ \label{eq:band-profile}
+\end{align}
+The continuous shifted moment used for the band estimate equals the right side of~\eqref{eq:moment-id} for $x>0$, hence also at zero. Thus its squared integral is exactly $B_1^2$. In the second line use~\eqref{eq:source-band-budget} together with $1+\log(2K_ML)\le(1+\log K_M)(1+\log(2L))$ and $\log R_*+4\log(K_ML)\le(\log R_*+4\log K_M+4)(1+\log(2L))$. The two constants depend only on the fixed parameters.
+
+\subsection{Summing the bands}\label{sec:band-sum}
+
+Let $n_0$ be the integer with $2^{n_0}\le Q<2^{n_0+1}$. Every nonempty band has $n\ge n_0$. For $w_n=2^{-n}(1+(n+1)\log2)^{5/2}$ we have $w_{j+k}\le w_jw_k$, since $1+(j+k+1)\log2\le(1+(j+1)\log2)(1+(k+1)\log2)$. Since $\log 2\le1$, $0\le w_n\le(n+2)^3 2^{-n}$. The latter sequence is summable by expanding the cube and summing $n^j2^{-n}$ for $0\le j\le3$. Consequently
+\[
+ \sum_{n\ge n_0}w_n\le w_{n_0}\sum_{k\ge0}w_k
+       \lesssim Q^{-1}(1+\log(2Q))^{5/2}.
+\]
+Summing~\eqref{eq:band-profile} over the finitely many bands represented at cutoff $N$ gives a bound uniform in $N$. In the weights, set each factor $t^{-1/2}$ equal to zero at $t=0$. This convention has no effect on the integrals. Put
+\begin{equation}\label{eq:dyadic-weight}
+ W_m(\omega)=J_m^*(\omega)\sqrt{\frac{\pi^2+8}{d_m}}\,
+      (L_m^*(\omega))^2\,\frac{(1+\log(2Q))^{5/2}}{Q} .
+\end{equation}
+Pass to the limit in $C[0,\pi]$ using Section~\ref{sec:graph-limit}. Uniqueness of the limit identifies the resulting profile with the one used in Proposition~\ref{prop:inversion}. We obtain
+\begin{equation}\label{eq:dyadic-profile}
+ \boxed{\quad (M+e^y)\|H_m(\omega,y)\|_\infty\le C b_m W_m(\omega)
+              \qquad(y\in\mathbb R).\quad}
+\end{equation}
+
+\subsection{Rescaling about the nearer threshold}\label{sec:weight-integral}
+
+Set $\Lambda_m=d_m^{-1}\log^{5/2}(2+d_m)$. With $K$ as in~\eqref{eq:kernel-profile} we claim
+\begin{equation}\label{eq:major}
+ W_m(\omega)\le\frac{C_M\Lambda_m}{d_m}
+       \left[K\!\left(\frac{\omega}{d_m}\right)
+                 +K\!\left(\frac{\omega-c_m}{d_m}\right)\right]
+ \qquad (\omega\notin\{0,c_m\}).
+\end{equation}
+Write $s=d_m$, $T_*=s+|\omega|+|c_m|$, $v=T_*/s$. Then $Q\le T_*\le(3+(2M)^{-1})Q$ and $v\ge1$. The elementary bounds
+\[
+ \log(2+sv)\le\log(2+s)+\log v
+       \le 21\log(2+s)\,v^{1/10},\qquad
+ 1+\log(2Q)\le5\log(2+T_*)
+\]
+follow from $\log v\le 10(v^{1/10}-1)$ and $\log(2+s)\ge1/2$. Thus
+\[
+ Q^{-1}(1+\log(2Q))^{5/2}\le C_M\Lambda_m v^{-3/4}.
+\]
+Choose $c\in\{0,c_m\}$ minimizing $|\omega-c|$ and put $w=(\omega-c)/s$. Away from the thresholds $0<|w|\le v$. Each distance is at least $s|w|$. With $\log_+u=\max\{0,\log u\}$ this implies
+\[
+ J_m^*(L_m^*)^2\le C_M s^{-1/2}|w|^{-1/2}
+                  \big(1+2\log_+(1/|w|)\big)^2.
+\]
+For $|w|\le1$ the squared factor is at most $256|w|^{-1/4}$, by $\log t\le8(t^{1/8}-1)$ for $t\ge1$. For $|w|\ge1$ use $v^{-3/4}|w|^{-1/2}\le|w|^{-5/4}$. Including the factor $d_m^{-1/2}$ in~\eqref{eq:dyadic-weight} gives~\eqref{eq:major}. Translation and scaling now yield
+\begin{equation}\label{eq:weight-integral}
+ \int_{\mathbb R} W_m(\omega)\dd\omega\le 2C_M\|K\|_1\Lambda_m,\qquad
+ \Lambda_m^2\le 10^5 d_m^{-3/2}.
+\end{equation}
+The second estimate uses $\log(2+s)\le\log3+\log s\le10s^{1/10}$ for $s\ge1$. In particular $\Lambda\in\ell^2(\mathbb Z)$. Together with~\eqref{eq:source-cost} and~\eqref{eq:dyadic-profile} this proves
+\begin{equation}\label{eq:profile-L1}
+ \sum_m\int_{\mathbb R}r\|H_m(\omega,y)\|_\infty\dd\omega
+       \le C\sum_m b_m\Lambda_m\le C\mathcal J .
+\end{equation}
+The profiles at fixed $y$ are measurable as limits of the continuous noncritical cutoff profiles extended by zero elsewhere. The bound in~\eqref{eq:dyadic-profile} is independent of $y$ after weighting by $r$. This uniformity will allow the supremum to be taken for each mode before summing.
+
+\section{Pointwise bounds and reconstruction of the field}\label{sec:conclusion}
+
+\subsection{From spatial testing to every radius and polar angle}\label{sec:local-testing}
+
+The inversion in Proposition~\ref{prop:inversion} is an identity after spatial integration. To obtain a pointwise estimate take an arbitrary $b\in C[0,\pi]$ and a nonnegative $\rho\in C_c(\mathbb R)$. Use the test
+\[
+ \psi(y)=\rho(y)(M+e^y)\mathcal P_m b,\qquad
+ L(b)=\int_0^\pi |b|\dd\varpi,\qquad
+ \mathcal I_m=\frac{C b_m}{2\pi}\int_{\mathbb R} W_m(\omega)\dd\omega ,
+\]
+where $C$ is the constant in~\eqref{eq:dyadic-profile}. Unitarity gives $\langle\mathcal P_m b,U_m\rangle=\langle b,\mathcal O_m U_m\rangle_{\mathcal H}$. Since $|B_m|=e^{y/2}$, the absolute value of the spatial integrand on the frequency side is bounded by $\rho(y)L(b)C b_m W_m(\omega)$. Consequently
+\[
+ \left|\int_{\mathbb R}\rho(y)\,r e^{-\ii mM/x}
+   \big\langle b,\widehat\Psi_m(d+h_*(y),M+x,\cdot)\big\rangle_{\mathcal H}\dd y\right|
+       \le \mathcal I_m L(b)\int_{\mathbb R}\rho(y)\dd y .
+\]
+
+For the two localizations we use the following observation. Let $\mu$ be a positive measure, finite on compact subsets of an open interval. Suppose a continuous complex function $g$ there satisfies $|\int \rho g\dd\mu|\le B\int\rho\dd\mu$ for all nonnegative continuous tests of compact support there. If every small neighborhood of $a$ has positive measure, then $|g(a)|\le B$. Indeed, otherwise take $\varepsilon=(|g(a)|-B)/2$ and a ball of radius $l>0$ about $a$ in which $|g-g(a)|<\varepsilon$. For $\rho(s)=\max\{0,l/2-|s-a|\}$ one obtains
+\[
+ |g(a)|\int\rho\dd\mu
+ \le\left|\int \rho g\dd\mu\right|+\int\rho|g-g(a)|\dd\mu
+ \le (B+\varepsilon)\int\rho\dd\mu ,
+\]
+which is impossible since $\int\rho\dd\mu>0$.
+
+First apply this observation with $\dd\mu=\dd y$ to the continuous factor multiplying $\rho$ on the left. At each $y$ the phase has modulus one, so the resulting bound is $r|\langle b,\widehat\Psi_m\rangle_{\mathcal H}|\le \mathcal I_m\,L(b)$. Next take $b$ real and nonnegative with compact support in $(0,\pi)$ and apply the observation with $\dd\mu=\dd\varpi$. Each interior interval has positive polar measure. This gives the desired bound for $0<\theta<\pi$, and continuity gives it also at $\theta=0,\pi$. Thus
+\[
+ r|\widehat\Psi_m(d+h_*(y),r,\theta)|\le \mathcal I_m\qquad (r=M+e^y).
+\]
+For any $\tau\ge0$ and $r>M$ take $y=\log(r-M)$ and $d=\tau-h_*(y)$. By~\eqref{eq:weight-integral},~\eqref{eq:source-cost} and Cauchy--Schwarz, there are $C_*,C$ depending only on $M,R_0$ such that
+\begin{equation}\label{eq:long-time}
+ r|\chi(\tau)\widehat\phi_m(\tau,r,\theta)|\le \mathcal I_m\le T_m^*:=C_* b_m\Lambda_m,\qquad \sum_m T_m^*\le C\mathcal J .
+\end{equation}
+
+\subsection{Trace at the horizon and summation}\label{sec:reconstruct}
+
+Combine~\eqref{eq:short} and~\eqref{eq:long-time}. For $r>M$, $r|\widehat\phi_m|\le b_m^*:=S_m+T_m^*$. To make the dependence on the data explicit choose nonnegative constants $C_s,C_j,C_t,C_q$, depending only on $M,R_0$, in the bounds
+\[
+ \sum_m S_m\le C_s\sqrt{E_0},\quad \mathcal J^2\le C_j E_0,\quad
+ \sum_m T_m^*\le C_t\mathcal J,\quad \sqrt{E_0}\le C_q\Nc_2(F).
+\]
+They come from Lemma~\ref{lem:short},~\eqref{eq:source-cost},~\eqref{eq:long-time} and Lemma~\ref{lem:norm}, respectively. Hence
+\begin{equation}\label{eq:final-cost}
+ \sum_m b_m^*\le (C_s+C_t\sqrt{C_j})\sqrt{E_0}\le C\Nc_2(F),
+ \qquad C=(C_s+C_t\sqrt{C_j})C_q .
+\end{equation}
+
+Fix $\tau,\theta$. The circle functions $\phi(\tau,r,\theta,\cdot)$ converge in the uniform norm to their horizon trace as $r\downarrow M$ by continuity on a compact cylinder. The $m$th coefficient is Lipschitz with constant one in this norm by~\eqref{eq:projection}. Passing to the limit for each $m$ gives $r|\widehat\phi_m|\le b_m^*$ on all of $\DD$. The set for each mode is bounded above and contains the value at $(0,M,0)$. Thus $0\le A_m\le b_m^*$ and comparison of nonnegative sums gives
+\[
+ (A_m)_m\in\ell^1,\qquad \sum_m A_m\le C\Nc_2(F).
+\]
+On each circle the Fourier coefficients are absolutely summable since $r\ge M>0$. The uniformly convergent Fourier series has the given coefficients by termwise integration, so it equals the original continuous function by uniqueness of Fourier coefficients. For example, the difference is orthogonal to every trigonometric polynomial, hence to itself by uniform approximation. The summable bound $b_m^*$ also implies absolute uniform convergence of $\sum_m r\phi_m$ on $\DD$ and yields
+\begin{equation}\label{eq:synthesis}
+ \phi(\tau,r,\theta,\az)=\sum_{m\in\mathbb Z}e^{\ii m\az}
+             \widehat\phi_m(\tau,r,\theta),\qquad
+ r|\phi|\le\sum_m b_m^*\le C\Nc_2(F).
+\end{equation}
+
+\Needspace{0.52\textheight}
+\subsection{Proofs of the two theorems}\label{sec:main-proofs}
+
+\hypertarget{arg1}{}
+\begin{proof}[Proof of Theorem~\ref{prop:1}]
+Fix $M,R_0$ and take $C$ from~\eqref{eq:final-cost} before choosing $F$. Proposition~\ref{prop:exist} constructs smooth representatives and the future solution for each $F\in X_{R_0}$. Proposition~\ref{prop:finite} gives equality on the closed exterior for any two such solutions. The preceding summation and~\eqref{eq:synthesis} give all assertions in~\eqref{eq:abs}. In particular the weighted values have upper bound $B=C\Nc_2(F)$, and their set is nonempty at $\tau=0,r=M,\theta=0$. For $\delta>0$, division by $r\ge M+\delta$ gives $|\phi|\le B/(M+\delta)$ and this set of values is nonempty at $\tau=0,r=M+\delta,\theta=0$. Taking the two real suprema proves~\eqref{eq:claim}.
+\end{proof}
+
+\hypertarget{arg2}{}
+\begin{proof}[Proof of Theorem~\ref{prop:2}]
+Take $C_1,C_2\ge0$ from Section~\ref{sec:reconstruct}, for the pointwise estimate and the sum estimate respectively. Both constants are fixed before choosing the datum. First consider any smooth solution $\phi$ with data $F\in X_{R_0}$. For $m\in\mathbb Z$ rotate the last three variables of its smooth representatives $u,w$. The real and imaginary parts of
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}e^{-\ii m\alpha}
+     (u+\ii w)(\tau,r,\mathcal R_\alpha z)\dd\alpha
+\]
+are smooth on $\mathbb R^5$ by differentiation on a compact parameter interval. Restriction to the sphere gives $P_m\phi$. In the open chart the derivatives $T,R,\partial_\theta,\Phi$ commute with translation of $\az$ and with the integral. The coefficients of~\eqref{eq:regular} and~\eqref{eq:normal} are independent of $\az$. Consequently $L(P_m\phi)=0$ and the two initial traces are $P_m f,P_m h$. The projected data retain the support condition and smooth extendibility, so $F_m\in X_{R_0}$.
+
+Apply the pointwise estimate to this projected solution at $\az=0$. Its value there is $\widehat\phi_m$. We obtain
+\[
+ r|\widehat\phi_m(\tau,r,\theta)|
+ =r|(P_m\phi)(\tau,r,\theta,0)|\le C_1\Nc_2(F_m).
+\]
+This bounds the whole set of mode values and hence $A_m$, with the same $C_1$ for every $m$. For the unprojected solution Section~\ref{sec:reconstruct} gives $(A_m)_m\in\ell^1$ and $\sum_m A_m\le C_2\Nc_2(F)$. Multiply $\Nc_2(F)\le\Nc_4(F)$ from Lemma~\ref{lem:norm} by $C_2$. Finally, given $F\in X_{R_0}$, take the representatives and solution of Proposition~\ref{prop:exist} and apply these estimates to obtain~\eqref{eq:modal-main}.
+\end{proof}
+
+\phantomsection
+\pdfbookmark[1]{References}{refs}
+\bibliographystyle{unsrturl}
+\bibliography{extremal-kerr-scalar-boundedness}
+\end{document}

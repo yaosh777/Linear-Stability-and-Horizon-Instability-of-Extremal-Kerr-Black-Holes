@@ -1,0 +1,334 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice to resolve the cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,titlesec}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,nohead,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,fancyvrb}
+\usepackage[unicode,bookmarksnumbered=true,bookmarksopen=true,hidelinks]{hyperref}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf]
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sphere}{\mathbb S^2}
+\newcommand{\az}{\widetilde\varphi}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pace}[1]{\linespread{#1}\selectfont
+  \setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+  \setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\newcommand{\mail}{\href{mailto:yaosh77@qq.com}{{\fontspec{lmmono10-regular.otf}yaosh77@qq.com}}}
+\hypersetup{pdftitle={Uniform Boundedness and Absolute Summability of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr},
+ pdfauthor={Shaohui Yao},pdfsubject={A Lean 4 proof from smooth Cauchy data},
+ pdfkeywords={extremal Kerr, massless scalar fields, uniform boundedness, azimuthal modes, Lean 4}}
+\titleformat{\section}{\raggedright\Large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\raggedright\large\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.15ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.8ex}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{.18em}
+\newtheoremstyle{result}{8pt}{4pt}{\normalfont}{}{\bfseries}{.}{.6em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\pace{1.02}
+\pdfbookmark[0]{Uniform Boundedness and Absolute Summability of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr}{article}
+\begin{center}
+{\fontsize{15}{18}\selectfont\bfseries
+Uniform Boundedness and Absolute Summability\\[2pt]
+of Azimuthal Modes for Massless Scalar Fields on Extremal Kerr\par}
+\vspace{4pt}
+{\large A Lean 4 Proof from Smooth Cauchy Data\par}
+\vspace{6pt}
+{\large Shaohui Yao\par}
+\vspace{2pt}
+{\small College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China\par}
+{\small\mail\par}
+\vspace{3pt}
+December 26, 2026
+\end{center}
+\begingroup\small
+\noindent\textbf{Abstract.}\quad
+We construct the unique smooth future solution of the massless Klein--Gordon equation on extremal Kerr for smooth Cauchy data supported in $M\le r\le R_0$. The data may be nonzero on the horizon and have arbitrary angular dependence. For the field $\phi$ with initial value $f$ and future unit-normal derivative $h$, we prove
+\[
+ \sum_{m\in\Z}\sup_{\tau\ge0,\,r\ge M,\,\Omega\in\Sphere} r\,|P_m\phi|
+ \le C_{M,R_0}\bigl(\|f\|_{H^3}+\|h\|_{H^2}\bigr),
+\]
+where $P_m$ is the axial Fourier projection. The weighted Fourier series thus converges absolutely and uniformly on the closed future exterior. The key estimate pairs a square-summable frequency weight with the mode energies of a source supported in a finite time interval. Lean~4 verifies the Cauchy construction, uniqueness and both quantitative bounds.\par
+\smallskip
+\noindent\textbf{Keywords.}\quad Extremal Kerr, massless scalar fields, uniform boundedness, azimuthal modes, Lean~4
+\par\endgroup
+
+\section{The Cauchy problem and the two bounds}
+Dafermos~\cite[Sec.~5.4]{Dafermos} asked whether scalar fields arising from regular localized data on extremal Kerr remain bounded for all future times, even well outside the horizon. We answer this question for smooth data of compact radial support. The estimates extend to the horizon.
+
+Fix $a=M>0$ and $R_0\ge M$. In ingoing Kerr coordinates put $\tau=v-r$ and set
+\[
+ \DD=\{(\tau,r,\Omega):\tau\ge0,\ r\ge M,\ \Omega\in\Sphere\},
+ \qquad \Sigma_0=\DD\cap\{\tau=0\}.
+\]
+Let $F=(f,h)$ be smooth complex data on $\Sigma_0$, zero for $r>R_0$. For the induced metric $q$, write
+\begin{equation}\label{eq:norm}
+ \Ncal_k(F)=\|f\|_{H^{k+1}(\Sigma_0,q)}+\|h\|_{H^k(\Sigma_0,q)} .
+\end{equation}
+If $\mathcal R_\alpha$ is rotation through $\alpha$ about the symmetry axis, define
+\begin{equation}\label{eq:projection}
+ P_m\psi(x)=\frac{1}{2\pi}\int_0^{2\pi}e^{-\ii m\alpha}\psi(\mathcal R_\alpha x)\dd\alpha ,
+ \qquad m\in\Z .
+\end{equation}
+
+\begin{theorem}[Uniform boundedness]\label{thm:bound}
+There is a unique smooth future field in the class of Sect.~\ref{sec:cauchy} satisfying $\square_g\phi=0$ and $(\phi,n\phi)|_{\Sigma_0}=F$, where $n$ is the future unit normal. For every $\delta>0$,
+\begin{equation}\label{eq:bound}
+ \sup_{\DD}r|\phi|\le C\Ncal_2(F),\qquad
+ \sup_{\DD\cap\{r\ge M+\delta\}}|\phi|\le\frac{C}{M+\delta}\Ncal_2(F).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Absolute summation]\label{thm:sum}
+For $m\in\Z$ set $F_m=P_mF$ and $A_m=\sup_{\DD}r|P_m\phi|$. Then
+\begin{equation}\label{eq:sum}
+ A_m\le C_1\Ncal_2(F_m),\qquad
+ \sum_{m\in\Z}A_m\le C_2\Ncal_2(F)\le C_2\Ncal_4(F).
+\end{equation}
+\end{theorem}
+\noindent The constants in both theorems depend only on $M$ and $R_0$. The supremum in $A_m$ is taken before the sum, so the estimate allows modes to approach their suprema at different times and radii.
+
+\newpage
+\pace{1.07}
+\section{From the initial slice to the future exterior}\label{sec:cauchy}
+\subsection{Geometry and regularity}
+Write $T=\partial_\tau$, $R=\partial_r|_\tau$, $\Phi=\partial_{\az}$, $\Delta=(r-M)^2$, $\rho^2=r^2+M^2\cos^2\theta$ and $A=\rho^2+2Mr$. Since $g^{-1}(\mathrm d\tau,\mathrm d\tau)=-A/\rho^2<0$, the slices are spacelike up to $r=M$. Their future unit normal and volume measure are
+\begin{equation}\label{eq:normal}
+ n=\frac{A T-2MrR}{\sqrt{\rho^2 A}},\qquad
+ \mathrm d\mu_q=\sqrt{\rho^2 A}\dd r\dd\Omega,\qquad
+ \mathrm d\Omega=\sin\theta\dd\theta\dd\az .
+\end{equation}
+In the open chart $\tau>0$, $r>M$, $0<\theta<\pi$, the equation is $L\phi=0$, where
+\begin{equation}\label{eq:wave}
+ L=\rho^2\square_g=-A T^2+4Mr\,TR+2MT+\Delta R^2+2(r-M)R+2M R\Phi+\Delta_{\Sphere}.
+\end{equation}
+Here $\Delta_{\Sphere}$ is the round Laplacian. The initial conditions hold in the same spatial chart at $\tau=0$. Put $z=(\sin\theta\cos\az,\sin\theta\sin\az,\cos\theta)$. Smooth data have local smooth representatives in $(r,z)\in\R^4$ up to the boundary. A smooth field is the restriction of $u+\ii w$ with $u,w\in C^\infty(\R\times\R^4)$. These representatives give the traces at the poles and horizon. Only their restrictions to $\DD$ enter uniqueness.
+
+\subsection{A symmetric system with six components}
+Extend the initial traces smoothly with compact support in $\R^4$. This permits data crossing $r=M$. Work with one real component, still denoted by $f,h$. Let $D=(R,\Omega_1,\Omega_2,\Omega_3)$, where the $\Omega_j$ generate rotations of the sphere. Set $\beta=2Mr/A$. For the state $U=(u,p,q_0,q_1,q_2,q_3)$ prescribe
+\begin{equation}\label{eq:state}
+ p=(T-\beta R)u,\qquad U|_{\tau=0}=\bigl(f,\sqrt{\rho^2 A}\,h/A,Df\bigr).
+\end{equation}
+The factor multiplying $h$ follows from~\eqref{eq:normal}. The first-order equations have the form
+\[
+ H\,\partial_\tau U+\sum_{j=0}^3 B^j\partial_j U=G U,
+ \qquad H=H^\top>0,\quad B^j=(B^j)^\top ,
+\]
+where $\partial_j$ are the four ambient spatial derivatives. Extend the coefficients smoothly and truncate them outside a compact set, keeping the system unchanged near the physical sphere on the radial region under consideration. For a spatial mollifier $J_\varepsilon$, the regularized evolution
+\begin{equation}\label{eq:regularized}
+ \partial_\tau U_\varepsilon
+ =H^{-1}J_\varepsilon\Bigl(G-\sum_{j=0}^3 B^j\partial_j\Bigr)J_\varepsilon U_\varepsilon
+\end{equation}
+has a bounded generator for fixed $\varepsilon$. Energy estimates for spatial derivatives and comparison of regularizations give convergence of every spatial derivative along a sequence in $C([0,T_0],L^2)$ for each finite $T_0$. Sobolev estimates recover pointwise derivatives. The equation then supplies the time derivatives.
+
+\subsection{Removing the radial cutoff and recovering the scalar field}
+The radial flux satisfies $|\xi^\top B^0\xi|\le128\,\xi^\top H\xi$ uniformly in the cutoff radius. The energy of a difference on a shrinking strip therefore gives $U_L=U_{L'}$ when $|r|+128\tau<\min(L,L')$. These regions exhaust the future exterior. The resulting state satisfies the original system near the sphere. Its constraint errors $e_i=q_i-D_i u$ obey
+\[
+ (T-\beta R)e_i=(D_i\beta)e_0,\qquad e_i|_{\tau=0}=0 .
+\]
+Transport first gives $e_0=0$ and then $e_i=0$ for all $i$. Substitution recovers~\eqref{eq:wave} and both traces. Combining the real and imaginary parts yields existence. The scalar energy estimate for zero data applied to a difference gives uniqueness in the interior, hence on $\DD$ by continuity.
+
+\newpage
+\pace{1.17}
+\section{Two estimates on a finite time interval}\label{sec:energy}
+The proof of both bounds starts with the same initial energy. We use it first to control the field for a short time and then to control a source whose response determines the field at all later times. In what follows, $C$ may change from line to line and depends only on $M,R_0$.
+
+\subsection{From the induced norm to radial and angular derivatives}
+Write $K=[M,R_0]\times\Sphere$. The norm in~\eqref{eq:norm} uses the Levi-Civita connection of $q$ and the volume form in~\eqref{eq:normal}. For a complex function the two real components contribute additively to the squared norm,
+\[
+ \|\psi\|_{H^j}^2=\sum_{\ell=0}^j\int_K|\nabla_q^\ell\psi|_q^2\dd\mu_q
+ \qquad(\psi=f,h).
+\]
+For a word $I$ in the four directions $D$ of Sect.~\ref{sec:cauchy}, let $D_I$ be their ordered composition, including the identity for the empty word. The energy used in the evolution estimates is
+\begin{equation}\label{eq:energy}
+ E=\int_K\left(\sum_{|I|\le3}|D_I f|^2+\sum_{|I|\le2}|D_I h|^2\right)\dd r\dd\Omega ,
+ \qquad \sqrt E\le C\Ncal_2(F).
+\end{equation}
+Indeed, the rotation fields are smooth at the axes. Expanding $D_I$ in covariant derivatives gives bounded coefficients on $K$, and the volume ratio in~\eqref{eq:normal} is bounded below there. Both facts hold at $r=M$.
+
+\subsection{The short-time field}
+Choose a smooth cutoff $0\le\chi\le1$ with $\chi=0$ for $\tau\le1$ and $\chi=1$ for $\tau\ge2$. Put $\phi_m=P_m\phi$ and $d_m=1+|m|$. Finite propagation gives $\phi=0$ when $\tau\ge0$ and $r>R_0+128\tau$. On the resulting compact region for $0\le\tau\le2$, the commuted energy estimates and Parseval's identity provide $a_m\ge0$ with
+\begin{equation}\label{eq:short}
+ \sup_{\DD}r|(1-\chi)\phi_m|
+ \le S_m:=C\bigl(\mathbf 1_{\{m=0\}}\sqrt E+d_m^{-1}a_m\bigr),
+ \qquad \|a\|_{\ell^2(\Z)}\le C\sqrt E .
+\end{equation}
+For $m\ne0$ the gain comes from $P_m\Phi\phi=\ii m\phi_m$ and $|m|^{-1}\le2/d_m$. The zero mode is estimated separately. Since $(d_m^{-1})_m\in\ell^2$, Cauchy--Schwarz gives $\sum_m S_m\le C\sqrt E$.
+
+\subsection{The source for the remaining field}
+Extend $\chi\phi$ by zero to the past. Commuting the cutoff through~\eqref{eq:wave} gives
+\begin{equation}\label{eq:source}
+ J=L(\chi\phi)=-A(\chi''\phi+2\chi'T\phi)+4Mr\chi'R\phi+2M\chi'\phi .
+\end{equation}
+Thus $J$ is supported in $1\le\tau\le2$, $M\le r\le R_0+256$, possibly up to the horizon. Grouping the angular spectrum in dyadic bands gives nonnegative mode bounds $b_m$ for the transformed source. The source estimate in \code{KerrDyadicSourceMoments.lean} and finite-time energy control give
+\begin{equation}\label{eq:budget}
+ \|b\|_{\ell^2(\Z)}
+ \le C\bigl(\|RJ\|_2^2+\|T^2J\|_2^2+\|(1-\Delta_{\Sphere})J\|_2^2\bigr)^{1/2}
+ \le C\sqrt E .
+\end{equation}
+Here the spacetime measure is $\mathrm d\tau\,\mathrm dr\,\mathrm d\Omega/(2\pi)$. The commutator in~\eqref{eq:source} has order one. Thus the two derivatives of $J$ in~\eqref{eq:budget} require at most three derivatives of the field. The equation recovers the initial time derivatives from $f,h$, which explains the orders three and two in~\eqref{eq:energy}.
+
+\newpage
+\pace{1.06}
+\section{Real frequencies and the two thresholds}\label{sec:frequency}
+\subsection{The response to the cutoff source}
+To estimate $\chi\phi$ for arbitrarily large $\tau$, one cannot assume in advance that its time Fourier transform converges on the real axis. The proof begins on a line of sufficiently large positive imaginary part, where the energy growth estimate ensures convergence. For fixed $m$ write $y=\log(r-M)$ and put
+\[
+ c_m=\frac{m}{2M},\qquad \kappa=2M^2\omega-Mm,\qquad Q=(1+m^2+\omega^2)^{1/2}.
+\]
+For an eigenvalue $\nu$ of $-\Delta_{\Sphere}-M^2\omega^2\cos^2\theta$ in the $m$-th sector, the homogeneous radial equation after conjugation is
+\[
+ w''(y)+\left[(\omega e^y+2M\omega+\kappa e^{-y})^2
+ -\nu-M^2\omega^2+2Mm\omega-\tfrac14\right]w(y)=0 .
+\]
+The leading oscillatory terms at infinity and at the horizon degenerate at $\omega=0$ and $\kappa=0$, respectively. The solutions normalized by the radiation conditions at opposite ends have nonzero Wronskian in the open upper half-plane and on $\R\setminus\{0,c_m\}$. For the mode stability problem in the Teukolsky setting see Teixeira da Costa~\cite{Costa}. The scalar proof in Lean establishes the nonvanishing needed for the Green kernel and estimates the kernel at both radial ends.
+
+At fixed $m$ the polar problem is still infinite dimensional. Finite-rank spectral projections of the angular operator give truncated responses which agree with the transformed field on the initial frequency line after projection. The contour argument passes to real boundary values against compactly supported spatial tests. Removing the angular truncation gives a continuous polar profile $H_m(\omega,y,\theta)$ for each noncritical real frequency.
+
+In the original field normalization, the quantitative estimate after summing the angular bands is
+\begin{equation}\label{eq:profile}
+ (M+e^y)\|H_m(\omega,y,\cdot)\|_{C[0,\pi]}\le C b_m W_m(\omega)
+ \qquad(y\in\R),
+\end{equation}
+where $b_m$ is as in~\eqref{eq:budget}. For $\omega\notin\{0,c_m\}$ the weight is
+\begin{equation}\label{eq:weight}
+ W_m(\omega)=\left(\frac{1}{\sqrt{|\omega|}}+\frac M{\sqrt{|\kappa|}}\right)
+ \sqrt{\frac{\pi^2+8}{d_m}}\,
+ \left[1+\log\left(1+\frac1{\sqrt{|\omega\kappa|}}\right)\right]^2
+ \frac{(1+\log(2Q))^{5/2}}{Q}.
+\end{equation}
+
+\subsection{An integrable majorant uniform in the location of the thresholds}
+Set $\lambda_m=\log^{5/2}(2+d_m)/d_m$. For $s\ne0$ let $k(s)=\min(|s|^{-3/4},|s|^{-5/4})$ and put $k(0)=0$. We claim that almost everywhere
+\begin{equation}\label{eq:major}
+ W_m(\omega)\le\frac{C\lambda_m}{d_m}
+ \left[k\left(\frac{\omega}{d_m}\right)+k\left(\frac{\omega-c_m}{d_m}\right)\right].
+\end{equation}
+Let $u=\min(|\omega|,|\omega-c_m|)>0$, $s=u/d_m$ and $\log_+ x=\max(0,\log x)$. Since $|\kappa|=2M^2|\omega-c_m|$, the first parenthesis in~\eqref{eq:weight} is bounded by $C u^{-1/2}$. The squared bracket is at most $C(1+\log_+(1/u))^2$. Also $Q$ is comparable to $d_m+u$ since $|c_m|\le d_m/(2M)$. It follows that
+\[
+ W_m(\omega)\le\frac{C\lambda_m}{d_m}
+ \frac{s^{-1/2}}{1+s}\bigl(1+\log_+(1/s)\bigr)^2
+                      \bigl(1+\log_+s\bigr)^{5/2}.
+\]
+For $s\le1$ the logarithmic loss is at most $C s^{-1/4}$, and for $s\ge1$ it is at most $C s^{1/4}$. This proves~\eqref{eq:major} by taking the nearer threshold. Since $k\in L^1(\R)$, translation and rescaling give
+\begin{equation}\label{eq:mass}
+ \int_{\R} W_m(\omega)\dd\omega\le 2C\lambda_m\|k\|_{L^1(\R)} .
+\end{equation}
+The estimate also holds for $m=0$, when the two thresholds coincide.
+
+\newpage
+\pace{1.09}
+\section{Inversion, summation and the proofs of the bounds}
+\subsection{From spatial tests to the horizon}
+Write $\phi_m=e^{\ii m\az}\widehat\phi_m(\tau,r,\theta)$. Let $\mathcal P_m$ take a polar function to its spherical harmonic coefficients at fixed $m$, and let $U_m(\omega,y)$ be the sequence of radial responses before undoing the radial conjugation. The profile in~\eqref{eq:profile} is the polar series of $U_m$ divided by the radial factor
+\[
+ B_m(\omega,y)=\exp\bigl((1/2-2\ii M\omega)y+\ii\kappa e^{-y}\bigr).
+\]
+For $d\in\R$ put $r=M+e^y$ and $\tau=d+2My-2M^2e^{-y}$. For every continuous, compactly supported $\ell^2$-valued test $\psi$ in $y$, the real-axis inversion identity is
+\begin{equation}\label{eq:inv}
+\begin{aligned}
+ &\int_{\R} e^{-\ii mMe^{-y}}
+ \big\langle\psi(y),\mathcal P_m[(\chi\widehat\phi_m)(\tau,r,\cdot)]\big\rangle\dd y\\
+ &\hspace{2em}=\frac1{2\pi}\int_{\R}e^{-\ii d\omega}
+ \left(\int_{\R}e^{-y/2}\big\langle\psi(y),U_m(\omega,y)\big\rangle\dd y\right)\dd\omega .
+\end{aligned}
+\end{equation}
+Take $\psi(y)=r\,\eta(y)\mathcal P_m b$ with $\eta$ and $b$ nonnegative continuous tests of integral one in $\mathrm dy$ and $\sin\theta\,\mathrm d\theta$, respectively, and $\eta$ compactly supported. The conjugating factor has modulus $e^{y/2}$. By~\eqref{eq:profile} the inner integral on the right has modulus at most $C b_m W_m(\omega)$. Shrink the supports of the tests to any prescribed $y,\theta$ on the left. Continuity and~\eqref{eq:mass} give
+\begin{equation}\label{eq:late}
+ r|\chi\phi_m|\le \frac{C b_m}{2\pi}\int_{\R}W_m(\omega)\dd\omega
+ \le C\lambda_m b_m .
+\end{equation}
+Varying $d$ covers all future times. The bound is independent of $r>M$, so continuity of each Fourier coefficient extends it to $r=M$. This step precedes the infinite sum.
+
+\subsection{Summation for the original data}
+Equations~\eqref{eq:short} and~\eqref{eq:late} give $0\le A_m\le S_m+C\lambda_m b_m$. Since $\lambda_m^2\le C d_m^{-3/2}$, the sequence $\lambda$ is square summable. For any finite $I\subset\Z$,
+\begin{equation}\label{eq:finite}
+ \sum_{m\in I} A_m\le \sum_{m\in\Z}S_m+C\|\lambda\|_{\ell^2}\|b\|_{\ell^2}
+ \le C\sqrt E\le C_2\Ncal_2(F).
+\end{equation}
+Taking the supremum over $I$ proves the sum estimate in~\eqref{eq:sum}. The comparison with $\Ncal_4$ follows by retaining the lower-order nonnegative terms in each squared Sobolev norm.
+
+\subsection{Reconstruction and the estimate for one mode}
+For fixed $\tau,r,\theta$ the continuous function of $\az$ has absolutely summable Fourier coefficients. Fourier uniqueness identifies its sum with $\phi$. Hence
+\begin{equation}\label{eq:reconstruct}
+ \sup_{\DD} r|\phi|\le\sum_m A_m,\qquad
+ \sup_{\DD}r\left|\phi-\sum_{|m|\le N}\phi_m\right|\le\sum_{|m|>N}A_m\longrightarrow0 .
+\end{equation}
+Dividing by $r\ge M+\delta$ gives the second bound in~\eqref{eq:bound}, completing Theorem~\ref{thm:bound}. Axial rotations preserve $r$ and commute with $L$ and $n$. Differentiating under the compact integral~\eqref{eq:projection} gives
+\[
+ L(P_m\phi)=P_m(L\phi)=0,\qquad
+ (P_m\phi,nP_m\phi)|_{\Sigma_0}=(P_m f,P_m h)=F_m .
+\]
+Thus $\phi_m$ solves the same problem with data supported in $K$. Applying Theorem~\ref{thm:bound} to this solution gives $A_m\le C_1\Ncal_2(F_m)$ with the same constant for all $m$. This completes Theorem~\ref{thm:sum}.\hfill$\square$
+
+\newpage
+\pace{1.02}
+\section{The formal statements and their verification}\label{sec:lean}
+\subsection{What the two Lean statements quantify over}
+The entry point \code{ExtremalKerr.lean} imports \code{KerrGeometricScalarBound.lean}. The two declarations in the namespace \code{ExtremalKerr} are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Theorem~\ref{thm:bound} & \code{LocalizedScalarData.uniform_boundedness}\\
+Theorem~\ref{thm:sum} & \code{LocalizedScalarData.absolute_azimuthal_bounds}
+\end{tabular}
+\end{center}
+The constants are fixed before the datum \code{d} is chosen. In Theorem~\ref{thm:bound}, the estimate \code{hBound} applies to the solution constructed from \code{d} as follows.
+\begin{Verbatim}[fontsize=\footnotesize,framesep=4pt,baselinestretch=1.1,xleftmargin=1em]
+  obtain ⟨fRe,fIm,gRe,gIm,u,v,hRepr,hSol,hLoc⟩ := d.exists_smooth_solution hM
+  have hAbs := hBound hSol hLoc
+  obtain ⟨hbdd, hsup⟩ := hAbs.weighted_supremum
+\end{Verbatim}
+Here \code{hSol} proves the equation and traces, and \code{hLoc} proves localization. In \code{AbsoluteBound}, \code{mode_bdd} and \code{sum_norm} certify finite suprema and summability. The field \code{reconstruct} gives pointwise \code{HasSum}. Together these imply the uniform tail estimate~\eqref{eq:reconstruct}.
+
+\subsection{Proof files and axiom dependencies}
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Mathematical step & File in the \code{ExtremalKerr} directory\\
+\midrule
+Construction from geometric data & \code{KerrScalarCauchyExistence.lean}\\
+Uniqueness of the physical field & \code{GeometricReduction.lean}\\
+Induced Sobolev norm and comparison & \code{CauchySobolevEnergy.lean}\\
+Integration at the two thresholds & \code{KerrRealDyadicIntegral.lean}\\
+Real-axis inversion against spatial tests & \code{KerrRealProfileInversion.lean}\\
+Weighted pointwise estimates & \code{KerrDyadicPointwiseBound.lean}\\
+Fourier reconstruction and the horizon trace & \code{Synthesis.lean}\\
+Bound for each projected solution & \code{KerrCauchyModeBound.lean}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The project \code{extremal-kerr-scalar-boundedness} uses Lean~4.34.1~\cite{Lean4} and a fixed Mathlib revision~\cite{Mathlib}. Run \code{lake build} and then \code{lake env lean Audit.lean}. The audit checked 5,306 theorem declarations in 438 modules. Both main results depend only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+\begin{thebibliography}{4}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Dafermos}
+M.~Dafermos, The stability problem for extremal black holes,
+\emph{General Relativity and Gravitation} \textbf{57}, 60 (2025).
+\href{https://doi.org/10.1007/s10714-025-03394-1}{doi:10.1007/s10714-025-03394-1}.
+\bibitem{Costa}
+R.~Teixeira da Costa, Mode stability for the Teukolsky equation on extremal and subextremal Kerr spacetimes,
+\emph{Communications in Mathematical Physics} \textbf{378}, 705--781 (2020).
+\href{https://doi.org/10.1007/s00220-020-03796-z}{doi:10.1007/s00220-020-03796-z}.
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, The Lean 4 Theorem Prover and Programming Language,
+in \emph{Automated Deduction -- CADE 28}, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Mathlib}
+The mathlib Community, The Lean Mathematical Library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs} (CPP~2020), ACM, 2020, pp.~367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}
